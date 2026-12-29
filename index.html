@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F2">
+<title>스드메 만능 가이드 &amp; 견적 계산기</title>
+<meta name="description" content="다이렉트결혼준비 공개 견적서 201개 업체·610개 옵션과 한국소비자원 참가격 2026년 10월 시세를 한 장에서 비교하는 스드메 가이드">
+<style>
+  :root{
+    --bg:#FBF7F2;
+    --bg-soft:#F4EDE4;
+    --card:#FFFFFF;
+    --ink:#332E2A;
+    --ink-soft:#6E655D;
+    --ink-mute:#9C9086;
+    --line:#E9DED1;
+    --line-soft:#F0E7DC;
+    --rose:#B07C63;
+    --rose-deep:#8E5F49;
+    --rose-soft:#F3E5DC;
+    --mauve:#8C7B8C;
+    --mauve-soft:#EFE9EF;
+    --green:#6F7F6A;
+    --green-soft:#E9EDE4;
+    --char:#3B3735;
+    --char-soft:#EDE9E5;
+    --gold:#A98B55;
+    --gold-soft:#F6EEDC;
+    --shadow:0 1px 2px rgba(60,45,35,.04), 0 8px 24px rgba(90,70,50,.06);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171513;
+      --bg-soft:#1F1C1A;
+      --card:#232019;
+      --ink:#EFE7DD;
+      --ink-soft:#BDB2A6;
+      --ink-mute:#8E837A;
+      --line:#332D27;
+      --line-soft:#2B2621;
+      --rose:#D6A288;
+      --rose-deep:#E7BBA3;
+      --rose-soft:#33261F;
+      --mauve:#B9A6BB;
+      --mauve-soft:#2B252C;
+      --green:#A7B79F;
+      --green-soft:#242A22;
+      --char:#D8D1C8;
+      --char-soft:#2C2926;
+      --gold:#D3B77E;
+      --gold-soft:#2E2719;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.28);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    letter-spacing:-.01em;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0;font-weight:600}
+  p{margin:0}
+  a{color:inherit}
+  button,input,select,textarea{font-family:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 18px;
+    padding-left:calc(18px + env(safe-area-inset-left));
+    padding-right:calc(18px + env(safe-area-inset-right));
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:30px 0 14px;text-align:center}
+  .hero-inner{
+    border:1px solid var(--line);
+    background:
+      radial-gradient(120% 90% at 50% 0%, var(--rose-soft) 0%, transparent 62%),
+      var(--card);
+    border-radius:22px;
+    padding:28px 18px 22px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner:before{
+    content:"";position:absolute;inset:7px;border:1px solid var(--line-soft);border-radius:16px;pointer-events:none;
+  }
+  .eyebrow{
+    font-family:"Bodoni Moda",Didot,serif;
+    font-size:11px;letter-spacing:.30em;text-transform:uppercase;
+    color:var(--rose);margin-bottom:12px;
+  }
+  .hero h1{
+    font-family:Hahmlet,"Nanum Myeongjo",serif;
+    font-size:26px;line-height:1.34;font-weight:600;letter-spacing:-.03em;
+  }
+  .hero .sub{margin-top:9px;font-size:13px;color:var(--ink-soft);letter-spacing:.01em}
+  .rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 12px;max-width:190px;color:var(--rose)}
+  .rule:before,.rule:after{content:"";height:1px;flex:1;background:var(--line)}
+  .rule span{font-size:9px;letter-spacing:.1em}
+  .stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:2px}
+  .stat b{display:block;font-family:"Bodoni Moda",serif;font-size:22px;line-height:1.15;color:var(--ink);font-weight:500}
+  .stat span{font-size:10.5px;color:var(--ink-mute);letter-spacing:.05em}
+
+  /* ---------- tabs ---------- */
+  .tabs-sticky{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:saturate(140%) blur(14px);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid var(--line-soft);
+    margin-top:16px;
+  }
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:1px solid transparent;background:transparent;border-radius:999px;
+    padding:9px 14px;font-size:13px;color:var(--ink-soft);cursor:pointer;white-space:nowrap;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .tab[aria-selected="true"]{background:var(--char);color:#FBF7F2;border-color:var(--char)}
+  @media (prefers-color-scheme: dark){
+    .tab[aria-selected="true"]{background:var(--rose-soft);color:var(--rose-deep);border-color:var(--rose-deep)}
+  }
+  .tab .n{font-family:"Bodoni Moda",serif;font-size:11px;opacity:.75;margin-left:4px}
+
+  .view{display:none;padding:18px 0 10px;animation:fade .22s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ---------- generic cards ---------- */
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px 15px;margin-bottom:14px;
+  }
+  .panel.soft{background:var(--bg-soft);box-shadow:none}
+  .sec-title{
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:18px;font-weight:600;letter-spacing:-.02em;
+    margin:6px 0 10px;
+  }
+  .sec-title .en{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.2em;color:var(--rose);text-transform:uppercase}
+  .sec-sub{font-size:12.5px;color:var(--ink-soft);margin:-4px 0 12px}
+  .tiny{font-size:11.5px;color:var(--ink-mute);line-height:1.65}
+
+  /* ---------- badges ---------- */
+  .badge{
+    display:inline-flex;align-items:center;gap:3px;
+    font-size:10.5px;line-height:1;padding:4px 7px;border-radius:999px;
+    border:1px solid var(--line);background:var(--bg-soft);color:var(--ink-soft);white-space:nowrap;
+  }
+  .badge.best{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:600}
+  .badge.st{background:var(--rose-soft);border-color:transparent;color:var(--rose-deep)}
+  .badge.ma{background:var(--mauve-soft);border-color:transparent;color:var(--mauve)}
+  .badge.gr{background:var(--green-soft);border-color:transparent;color:var(--green)}
+  .badge.none{background:transparent;border-style:dashed;color:var(--ink-mute)}
+  .badge-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+
+  /* ---------- chips & search ---------- */
+  .search{
+    display:flex;align-items:center;gap:9px;
+    border:1px solid var(--line);border-radius:14px;background:var(--card);
+    padding:10px 13px;box-shadow:var(--shadow);
+  }
+  .search svg{flex:0 0 auto;opacity:.45}
+  .search input{border:0;background:transparent;outline:none;width:100%;font-size:14px;color:var(--ink);min-width:0}
+  .search input::placeholder{color:var(--ink-mute)}
+  .search .clear{border:0;background:var(--bg-soft);color:var(--ink-soft);border-radius:50%;width:22px;height:22px;font-size:12px;line-height:1;display:none;flex:0 0 auto}
+  .search.has .clear{display:block}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none;min-width:0}
+  .chips::-webkit-scrollbar{display:none}
+  .chips.wrap{flex-wrap:wrap;overflow-x:visible}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;
+    padding:7px 12px;font-size:12.5px;color:var(--ink-soft);white-space:nowrap;transition:.16s;
+  }
+  .chip[aria-pressed="true"]{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-deep);font-weight:600}
+  .chip .c{font-family:"Bodoni Moda",serif;font-size:10.5px;opacity:.7;margin-left:3px}
+  .filter-label{font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.16em;color:var(--ink-mute);text-transform:uppercase;margin:10px 0 5px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:1px solid var(--line);background:var(--card);border-radius:12px;
+    padding:9px 13px;font-size:13px;color:var(--ink);transition:.15s;
+  }
+  .btn.primary{background:var(--char);color:#FBF7F2;border-color:var(--char)}
+  @media (prefers-color-scheme: dark){ .btn.primary{background:var(--rose-soft);color:var(--rose-deep);border-color:var(--rose-deep)} }
+  .btn.rose{background:var(--rose);border-color:var(--rose);color:#fff}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:6px 10px;font-size:12px;border-radius:10px}
+  .btn.block{width:100%}
+  .btn:active{transform:scale(.99)}
+
+  /* ---------- calculator: selection grid ---------- */
+  .sel-grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:640px){ .sel-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:1020px){ .sel-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .sel-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 13px;display:flex;flex-direction:column;gap:8px;min-width:0;
+  }
+  .sel-card.vacant{border-style:dashed;background:transparent;box-shadow:none}
+  .sel-cat{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .sel-cat .k{font-family:"Bodoni Moda",serif;font-size:10.5px;letter-spacing:.2em;color:var(--rose);text-transform:uppercase}
+  .sel-cat .ko{font-size:12px;color:var(--ink-mute);margin-left:5px}
+  .sel-brand{font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:17px;line-height:1.3;letter-spacing:-.02em;word-break:keep-all}
+  .sel-price{font-family:"Bodoni Moda",Pretendard,serif;font-size:19px;color:var(--ink);letter-spacing:-.01em}
+  .sel-price small{font-family:Pretendard,sans-serif;font-size:11.5px;color:var(--ink-mute);margin-left:4px}
+  .sel-opt{
+    width:100%;border:1px solid var(--line);background:var(--bg-soft);border-radius:10px;
+    padding:8px 9px;font-size:12.5px;color:var(--ink);min-width:0;
+  }
+  .sel-detail{font-size:11.5px;color:var(--ink-soft);line-height:1.55;word-break:keep-all}
+  .sel-empty-btn{margin-top:4px}
+  .sel-actions{display:flex;gap:6px;margin-top:auto}
+
+  /* ---------- calculator: summary ---------- */
+  .sum-card{
+    background:
+      radial-gradient(120% 120% at 100% 0%, var(--rose-soft) 0%, transparent 55%),
+      var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:16px 15px;
+  }
+  .line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:13.5px;color:var(--ink-soft)}
+  .line:last-child{border-bottom:0}
+  .line .v{font-family:"Bodoni Moda",Pretendard,serif;font-size:14.5px;color:var(--ink);white-space:nowrap}
+  .line.minus .v{color:var(--green)}
+  .line.total{border-top:1px solid var(--line);margin-top:4px;padding-top:11px;color:var(--ink);font-weight:600}
+  .line.total .v{font-size:22px;color:var(--rose-deep)}
+  .line.big .v{font-size:25px}
+  .line small{font-size:11px;color:var(--ink-mute);font-weight:400;margin-left:4px}
+
+  /* ---------- extras ---------- */
+  .extra{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+  .extra:last-child{border-bottom:0}
+  .extra input[type=checkbox]{width:18px;height:18px;accent-color:var(--rose);flex:0 0 auto}
+  .extra .lb{flex:1;min-width:0;font-size:13px;line-height:1.4}
+  .extra .lb small{display:block;font-size:10.5px;color:var(--ink-mute)}
+  .extra .amt{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+  .extra .amt input{
+    width:82px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:6px 7px;
+    font-family:"Bodoni Moda",Pretendard,serif;font-size:13px;background:var(--bg-soft);
+  }
+  .extra .amt span{font-size:11px;color:var(--ink-mute)}
+  .extra.on .lb{color:var(--ink);font-weight:600}
+  .extra:not(.on) .amt input{opacity:.55}
+
+  /* ---------- stat compare ---------- */
+  .cmpgrid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:760px){ .cmpgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .cmp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 12px}
+  .cmp-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .cmp-top b{font-size:14.5px;letter-spacing:-.02em}
+  .cmp-top .rg{font-size:11px;color:var(--ink-mute)}
+  .cmp-my{font-family:"Bodoni Moda",Pretendard,serif;font-size:20px;margin-top:2px}
+  .cmp-my small{font-family:Pretendard,sans-serif;font-size:11px;color:var(--ink-mute);margin-left:4px}
+  .track{position:relative;height:30px;margin-top:8px}
+  .track .base{position:absolute;top:13px;left:0;right:0;height:4px;border-radius:4px;background:var(--line-soft)}
+  .track .p10{position:absolute;top:13px;height:4px;background:var(--line);border-radius:4px}
+  .track .p25{position:absolute;top:9px;height:12px;background:var(--rose-soft);border:1px solid var(--rose);border-radius:6px}
+  .track .mid{position:absolute;top:5px;width:2px;height:20px;background:var(--rose-deep);border-radius:2px}
+  .track .me{position:absolute;top:-2px;width:0;height:0}
+  .track .me:before{content:"";position:absolute;left:-6px;top:22px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid var(--char);transform:translateY(0)}
+  .track .me .tag{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font-size:10px;background:var(--char);color:#FBF7F2;padding:2px 6px;border-radius:999px;top:-1px}
+  @media (prefers-color-scheme: dark){ .track .me:before{border-bottom-color:var(--rose-deep)} .track .me .tag{background:var(--rose-soft);color:var(--rose-deep)} }
+  .track .me.right .tag{transform:translateX(-92%)}
+  .track .me.left .tag{transform:translateX(-8%)}
+  .cmp-scale{display:flex;justify-content:space-between;gap:4px;font-size:10.5px;color:var(--ink-mute);margin-top:2px;flex-wrap:wrap}
+  .cmp-scale b{font-family:"Bodoni Moda",serif;color:var(--ink-soft);font-weight:500}
+  .cmp-note{font-size:12px;color:var(--ink-soft);margin-top:6px;line-height:1.55;word-break:keep-all}
+
+  /* ---------- tables ---------- */
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table.tbl{border-collapse:collapse;width:100%;font-size:12.5px;min-width:420px}
+  table.tbl th,table.tbl td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+  table.tbl th:first-child,table.tbl td:first-child{text-align:left;white-space:normal;min-width:104px}
+  table.tbl thead th{background:var(--bg-soft);font-weight:600;color:var(--ink-soft);font-size:11px;letter-spacing:.01em;position:sticky;top:0}
+  table.tbl td b{font-family:"Bodoni Moda",Pretendard,serif;font-weight:500;font-size:13.5px;color:var(--ink)}
+  table.tbl tr.grouphdr td{background:var(--rose-soft);color:var(--rose-deep);font-weight:600;text-align:left;font-size:12px;letter-spacing:-.01em;padding:8px 10px}
+  table.tbl tr.item{cursor:pointer}
+  table.tbl tr.item.active td{background:var(--bg-soft)}
+  table.tbl tr.item td:first-child:after{content:" ▾";color:var(--ink-mute);font-size:10px}
+  .subtable{margin:0 0 4px;background:var(--bg-soft)}
+  table.tbl.sub{min-width:520px}
+  table.tbl.sub th,table.tbl.sub td{font-size:11.5px;padding:6px 8px}
+  table.tbl.sub tr.sel td{background:var(--rose-soft);font-weight:600}
+  .unit{font-size:11px;color:var(--ink-mute);text-align:right;margin:4px 2px 6px}
+
+  /* ---------- disclosure ---------- */
+  .disc-row{display:flex;flex-direction:column;gap:2px;padding:10px 2px;border-bottom:1px solid var(--line-soft)}
+  .disc-row .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .disc-row .nm{font-size:13.5px;font-weight:600}
+  .disc-row .bs{font-family:"Bodoni Moda",Pretendard,serif;font-size:14.5px;color:var(--rose-deep);white-space:nowrap}
+  .disc-row .sub{font-size:11.5px;color:var(--ink-soft)}
+  .disc-row .opts{font-size:11.5px;color:var(--ink-mute);line-height:1.55}
+
+  /* ---------- directory ---------- */
+  .grid{display:grid;gap:12px;grid-template-columns:1fr;margin-top:12px}
+  @media (min-width:600px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:960px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 13px;display:flex;flex-direction:column;gap:7px;min-width:0;
+  }
+  .card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .card h3{font-family:Hahmlet,"Nanum Myeongjo",serif;font-size:16.5px;line-height:1.32;letter-spacing:-.02em;word-break:keep-all}
+  .fav{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--bg-soft);border-radius:50%;
+    width:34px;height:34px;font-size:16px;line-height:1;color:var(--rose);display:flex;align-items:center;justify-content:center;
+  }
+  .fav[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .card .meta{font-size:11.5px;color:var(--ink-mute)}
+  .card .meta b{color:var(--ink-soft);font-weight:500}
+  .opts-mini{display:flex;flex-direction:column;gap:3px}
+  .opts-mini .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-soft)}
+  .opts-mini .row .p{font-family:"Bodoni Moda",Pretendard,serif;color:var(--ink);white-space:nowrap}
+  .card .desc{font-size:11.5px;color:var(--ink-soft);line-height:1.55;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-mute);margin-top:2px}
+  .card-foot a{color:var(--rose-deep);text-decoration:none;white-space:nowrap}
+  .memo{
+    width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);
+    padding:7px 9px;font-size:12px;min-height:36px;resize:vertical;outline:none;
+  }
+  .memo::placeholder{color:var(--ink-mute)}
+  .empty{text-align:center;padding:34px 14px;color:var(--ink-mute);font-size:13px}
+
+  /* ---------- fav compare ---------- */
+  .favwrap{margin-bottom:16px}
+  .favtable{width:100%;border-collapse:collapse;font-size:12px}
+  .favtable th,.favtable td{border:1px solid var(--line-soft);padding:8px 7px;vertical-align:top;text-align:left}
+  .favtable th{background:var(--bg-soft);font-size:11px;color:var(--ink-soft);white-space:nowrap;width:64px}
+  .favtable .fname{font-family:Hahmlet,serif;font-size:13.5px;line-height:1.35}
+  .favtable .rm{border:0;background:transparent;color:var(--ink-mute);font-size:12px;padding:0;text-decoration:underline}
+  .favtable .p{font-family:"Bodoni Moda",Pretendard,serif;font-size:13.5px;color:var(--ink)}
+  .favtable .memo2{font-size:11px;color:var(--ink-soft);white-space:normal}
+  .fav-sum{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+  /* ---------- checklist ---------- */
+  .cl-progress .top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--ink-soft);margin-bottom:7px}
+  .cl-progress .top b{font-family:"Bodoni Moda",serif;font-size:16px;color:var(--ink)}
+  .bar{margin:0;height:6px;background:var(--line-soft);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--rose-deep));border-radius:6px;transition:width .25s}
+  .acc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+  .acc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;width:100%;border:0;background:transparent;text-align:left}
+  .acc-head h3{font-family:Hahmlet,serif;font-size:15.5px;letter-spacing:-.02em}
+  .acc-head .cnt{font-family:"Bodoni Moda",serif;font-size:12px;color:var(--rose-deep);white-space:nowrap}
+  .acc-body{display:none;padding:0 14px 12px}
+  .acc.open .acc-body{display:block}
+  .chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .chk:last-child{border-bottom:0}
+  .chk input{width:19px;height:19px;accent-color:var(--rose);margin:2px 0 0;flex:0 0 auto}
+  .chk .t{font-size:13px;line-height:1.5;color:var(--ink)}
+  .chk .t small{display:block;color:var(--ink-mute);font-size:11px;line-height:1.5;margin-top:2px}
+  .chk.done .t{color:var(--ink-mute);text-decoration:line-through}
+  .chk.done .t small{text-decoration:none}
+
+  /* ---------- modal picker ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:none}
+  .modal.open{display:block}
+  .modal .backdrop{position:absolute;inset:0;background:rgba(40,32,26,.46);backdrop-filter:blur(2px)}
+  .sheet{
+    position:absolute;left:0;right:0;bottom:0;top:9%;background:var(--bg);
+    border-radius:22px 22px 0 0;display:flex;flex-direction:column;
+    box-shadow:0 -10px 40px rgba(0,0,0,.2);overflow:hidden;
+  }
+  @media (min-width:760px){
+    .sheet{left:50%;top:8%;bottom:8%;width:min(680px,94vw);transform:translateX(-50%);border-radius:22px}
+  }
+  .sheet-head{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line-soft)}
+  .sheet-head h3{font-family:Hahmlet,serif;font-size:17px}
+  .sheet-head .x{border:0;background:var(--bg-soft);width:30px;height:30px;border-radius:50%;font-size:15px;line-height:1}
+  .sheet-body{padding:10px 16px 16px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+  .pk-item{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;
+    border:1px solid var(--line);background:var(--card);border-radius:12px;
+    padding:10px 12px;margin-top:8px;text-align:left;
+  }
+  .pk-item:active{background:var(--bg-soft)}
+  .pk-item .nm{font-size:14px;font-weight:600;line-height:1.35}
+  .pk-item .mt{font-size:11px;color:var(--ink-mute);margin-top:2px}
+  .pk-item .pr{font-family:"Bodoni Moda",Pretendard,serif;font-size:13px;color:var(--rose-deep);white-space:nowrap;text-align:right}
+
+  /* ---------- footer ---------- */
+  footer{text-align:center;padding:30px 18px 10px;color:var(--ink-mute);font-size:11px;line-height:1.85}
+  footer .sig{font-family:"Bodoni Moda",serif;letter-spacing:.14em;font-size:10.5px;color:var(--rose);margin-bottom:6px}
+  footer a{color:var(--ink-soft)}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+    background:var(--char);color:#FBF7F2;font-size:12.5px;padding:9px 14px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.2s;z-index:80;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-color-scheme: dark){ .toast{background:var(--rose-soft);color:var(--rose-deep)} }
+
+  /* ---------- wide ---------- */
+  @media (min-width:900px){
+    body{font-size:15.5px}
+    .hero h1{font-size:33px}
+    .tabs{justify-content:center}
+    .wrap{padding:0 28px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">SDM Guide &amp; Quote Calculator</div>
+      <h1>스드메 만능 가이드</h1>
+      <p class="sub">다이렉트결혼준비 공개 견적서 <b>201개 업체 · 610개 옵션</b>과<br>한국소비자원 참가격 <b>2026년 10월</b> 시세를 한 장에서 비교해요</p>
+      <div class="rule"><span>◆</span></div>
+      <div class="stats">
+        <div class="stat"><b id="statBrands">201</b><span>BRANDS</span></div>
+        <div class="stat"><b>610</b><span>OPTIONS</span></div>
+        <div class="stat"><b>4</b><span>CATEGORIES</span></div>
+        <div class="stat"><b id="statFav">0</b><span>SAVED</span></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="tabs-sticky">
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="가이드 메뉴">
+      <button class="tab" role="tab" data-view="calc" aria-selected="true">🧮 견적 계산기</button>
+      <button class="tab" role="tab" data-view="stat" aria-selected="false">📊 참가격 시세</button>
+      <button class="tab" role="tab" data-view="dir" aria-selected="false">📋 업체 도감·찜 비교<span class="n" id="favCount">0</span></button>
+      <button class="tab" role="tab" data-view="check" aria-selected="false">✅ 계약 체크리스트</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ VIEW: CALC ============ -->
+  <section class="view active" id="view-calc" role="tabpanel">
+    <h2 class="sec-title"><span class="en">STEP 1</span>내 스드메 조합 고르기</h2>
+    <p class="sec-sub">업체를 고르면 구성(옵션)과 다이렉트 견적 화면 기준 기본가가 담겨요. BEST·스타일·가격대로 걸러서 골라 보세요.</p>
+    <div class="sel-grid" id="selGrid"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px">
+      <button class="btn sm ghost" type="button" id="btnResetSel">선택 초기화</button>
+      <button class="btn sm ghost" type="button" id="btnGoDir">업체 도감에서 더 찾아보기 →</button>
+    </div>
+
+    <h2 class="sec-title"><span class="en">STEP 2</span>혜택 반영 견적</h2>
+    <div class="sum-card" id="sumCard"></div>
+    <p class="tiny" style="margin:8px 2px 20px">※ 다이렉트 견적 화면은 업체 2곳 이상을 고르면 금액이 나와요. 여기서는 4개 업체를 고르면 실제 화면과 같은 순서(<b>일반 웨딩컨설팅 견적 → 다이렉트 할인 −50만원 → 포인트 혜택 −30만원 = 최종 혜택가</b>)로 합산해요.</p>
+
+    <h2 class="sec-title"><span class="en">STEP 3</span>추가금 더해 실제 총예산</h2>
+    <p class="sec-sub">견적에 안 들어가는 항목을 켜 보세요. 금액은 한국소비자원 참가격 2026년 10월 <b>전국 중간값</b>으로 채워 뒀고, 직접 고쳐도 돼요.</p>
+    <div class="panel" id="extraList"></div>
+    <div class="sum-card" id="totalCard" style="margin-bottom:16px"></div>
+
+    <div class="panel soft">
+      <b style="font-size:13px">다이렉트 견적 화면이 알려 주는 '불포함' 항목</b>
+      <p class="tiny" style="margin-top:5px">· 드레스투어 피팅비(업체당 5.5만~22만원, 업체별 상이)<br>
+      · 헬퍼비(25만원~, 업체·시간·장소·의상 수별 상이)<br>
+      · 메이크업 스타트 시간대별 추가비용(5.5만원~)<br>
+      · 부케(14만원~)<br>
+      · 서울 외 지역 촬영·본식 시 헬퍼 및 본식사진 출장비(업체·지역별 상이)<br>
+      · 업체 프로모션·가격정책 변동에 따라 금액 변동 가능</p>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: STAT ============ -->
+  <section class="view" id="view-stat" role="tabpanel">
+    <h2 class="sec-title"><span class="en">Consumer Price</span>참가격 시세 비교</h2>
+    <p class="sec-sub">한국소비자원 참가격 <b>2026년 10월</b> 기준 · 결혼서비스 &gt; 통계정보 &gt; 스드메 가격정보</p>
+
+    <div class="panel">
+      <label class="filter-label" for="regionSel">내 예식 지역</label>
+      <select class="sel-opt" id="regionSel"></select>
+      <p class="tiny" style="margin-top:6px">참가격은 지역을 전국·수도권·비수도권·서울(강남)·서울(강남외)·부산·대구·인천·전남광주·대전·울산·경기도·강원도·충청도·전북·경상도·제주도로 나눠요. 선택품목(추가금) 시세는 전국/수도권/비수도권/서울/경인/4대 광역시·통합특별시/이외 지역 7개 구역으로만 공개돼 있어 자동으로 맞춰 보여드려요.</p>
+    </div>
+
+    <h3 class="sec-title" style="font-size:16px"><span class="en">My Quote vs 시세</span>내 견적은 어디쯤?</h3>
+    <div class="cmpgrid" id="cmpArea"></div>
+
+    <h3 class="sec-title" style="font-size:16px;margin-top:20px"><span class="en">Price Table</span>지역별·품목별 시세표</h3>
+    <div class="chips wrap" id="statChips"></div>
+    <div class="unit" id="statUnit"></div>
+    <div class="tbl-wrap" id="statTable"></div>
+    <p class="tiny" style="margin:6px 2px 20px">※ 단위 만원. 품목 줄을 누르면 전 지역 시세가 펼쳐져요. 2026년 10월 조회 기준(참가격 공개 자료)이며 실제 계약 금액은 업체·시기·구성에 따라 달라질 수 있어요.</p>
+
+    <h3 class="sec-title" style="font-size:16px"><span class="en">Disclosure</span>참가격에 등록된 업체별 공개 가격표</h3>
+    <div class="panel soft" id="discIntro"></div>
+    <div class="chips" id="discTabs" style="margin-top:4px"></div>
+    <div class="search" style="margin-top:8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="discSearch" type="text" placeholder="공개 가격표에서 업체 검색" autocomplete="off">
+      <button class="clear" type="button" id="discClear">✕</button>
+    </div>
+    <div class="panel" id="discList" style="margin-top:10px"></div>
+  </section>
+
+  <!-- ============ VIEW: DIR ============ -->
+  <section class="view" id="view-dir" role="tabpanel">
+    <h2 class="sec-title"><span class="en">Directory</span>전체 업체 도감 &amp; 찜 비교</h2>
+    <p class="sec-sub">201개 업체를 스타일·BEST·가격대로 걸러보고, 마음에 드는 곳은 ☆로 찜해 최대 4곳까지 나란히 비교해요. 메모는 이 기기에만 저장돼요.</p>
+
+    <div id="favWrap" class="favwrap"></div>
+
+    <div class="chips" id="dirTabs"></div>
+    <div class="search" style="margin-top:10px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="dirSearch" type="text" placeholder="업체명·스타일·지역 검색" autocomplete="off">
+      <button class="clear" type="button" id="dirClear">✕</button>
+    </div>
+    <div class="filter-label">필터</div>
+    <div class="chips wrap" id="dirFilters"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap">
+      <span class="tiny"><b id="dirCount" style="font-family:'Bodoni Moda',serif;font-size:15px;color:var(--ink)">0</b>곳</span>
+      <select class="sel-opt" id="dirSort" style="width:auto">
+        <option value="name">이름순</option>
+        <option value="low">최저가 낮은순</option>
+        <option value="high">최저가 높은순</option>
+        <option value="best">BEST 먼저</option>
+      </select>
+    </div>
+    <div class="grid" id="dirGrid"></div>
+  </section>
+
+  <!-- ============ VIEW: CHECK ============ -->
+  <section class="view" id="view-check" role="tabpanel">
+    <h2 class="sec-title"><span class="en">Before You Sign</span>계약 전 체크리스트</h2>
+    <p class="sec-sub">추가금 함정·위약금·가봉/투어 전 질문을 하나씩 확인해요. 체크한 내용은 이 기기에 자동 저장돼요.</p>
+    <div class="panel">
+      <div class="cl-progress">
+        <div class="top"><span>전체 진행률</span><span><b id="clDone">0</b> / <span id="clTotal">0</span></span></div>
+        <div class="bar"><i id="clBar"></i></div>
+      </div>
+      <div style="margin-top:10px"><button class="btn sm ghost" type="button" id="clReset">체크 초기화</button></div>
+    </div>
+    <div id="checkList"></div>
+  </section>
+
+  <footer>
+    <div class="sig">WEDDING._.DORI</div>
+    <b style="color:var(--ink-soft)">자료 출처 · 기준일</b><br>
+    다이렉트결혼준비 공개 견적서 <a href="https://intra.directwed.co.kr/estimate/ofpage" target="_blank" rel="noopener">intra.directwed.co.kr/estimate/ofpage</a> (2026-12-29 조회·실시간 견적 계산 결과 610개 옵션)<br>
+    다이렉트결혼준비 공식 26년 7월 BEST 업체 리스트 · 공식 목록 스타일 필터(directwedding.co.kr)<br>
+    한국소비자원 참가격 결혼서비스 스드메 가격정보 (2026년 10월)<br>
+    참가격 중요정보공개(결혼준비대행) · 다이렉트결혼준비 공개 가격표 (2026-05-28)<br>
+    가격·혜택은 업체 사정과 프로모션에 따라 바뀔 수 있으니 계약 전 공식 채널에서 꼭 다시 확인해 주세요.
+  </footer>
+</main>
+
+<!-- ============ PICKER MODAL ============ -->
+<div class="modal" id="picker" aria-hidden="true">
+  <div class="backdrop" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <div class="sheet-head">
+      <h3 id="pkTitle">업체 고르기</h3>
+      <button class="x" type="button" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="pkSearch" type="text" placeholder="업체명·스타일 검색" autocomplete="off">
+        <button class="clear" type="button" id="pkClear">✕</button>
+      </div>
+      <div class="filter-label">필터</div>
+      <div class="chips wrap" id="pkChips"></div>
+      <div id="pkList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var DATA = {"brands":[{"t":"studio","id":"2320","n":"어로브스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["야외"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/arove","o":[["1805","촬영",2120000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"1018","n":"가을스튜디오","best":1,"style":"배경중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 배경위주"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/gaeul","o":[["1667","촬영[토탈]오전",1240000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1576","촬영[토탈]오후",1340000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2228","n":"어바웃제인","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/about-jane","o":[["1511","촬영[오전]",1390000,"20P앨범 1권+20R아크릴액자 1개 원본+수정본 데이터 포함",0],["1512","촬영[오후]",1610000,"20P앨범 1권+20R아크릴액자 1개+야간씬 촬영가능(선택 22만원) 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"1218","n":"이포토에세이","best":1,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/ephotoessay","o":[["1018","촬영[토탈_오전]",1340000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1622","촬영[토탈_오후]",1490000,"20P앨범+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"151","n":"구호스튜디오","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/kuho","o":[["1401","촬영[토탈]오전",1340000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["120","촬영[토탈]오후",1450000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1781","촬영[단품]오후",1390000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"132","n":"루미에 스튜디오","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["단독주택"]},"dw":"https://www.directwedding.co.kr/studio/lumiere","o":[["102","촬영",1440000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2134","n":"메리드하우스","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/marriedhaus","o":[["1129","촬영",1490000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2295","n":"뷰시엘스튜디오","best":1,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/beauciel","o":[["1727","촬영[토탈]",1490000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2283","n":"에밀리스튜디오","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/emily","o":[["1677","촬영",1540000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2191","n":"피아스튜디오","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["루프탑"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/fia","o":[["1388","촬영",1790000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"159","n":"라라포트 [ST정우]","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/stjungwoo","o":[["1269","촬영[토탈]",1290000,"20p앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2299","n":"헤로하우스","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["가든"],"loc":["서울"],"opt":["단독주택"]},"dw":"https://www.directwedding.co.kr/studio/haerohaus","o":[["1740","촬영[토탈]",1290000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2164","n":"더브라이드","best":1,"style":"배경중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 배경위주"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/thebride","o":[["1242","촬영[토탈]",1390000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1577","촬영[단품]",1390000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2199","n":"어반스튜디오","best":1,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/urban","o":[["1407","촬영[토탈,단품]",1450000,"20p앨범 1권+20R액자 1개/토탈[드레스 3벌+턱시도 1벌+헤어메이크업 포함] 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"367","n":"아카이브B 스튜디오","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/archiveb","o":[["1153","촬영[토탈]",1450000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"108","n":"더청담 510","best":1,"style":"인물+배경","ev":["다이렉트 공식 상세 \"다양한 배경의 인물중심 스튜디오\" / 공식 목록 스타일 필터 인물+배경"],"tag":{},"dw":null,"o":[["1113","촬영[토탈_오전]",1290000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1545","촬영[토탈_오후]",1390000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함[야간씬별도 11만원] 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"557","n":"로에빈 스튜디오 [구.섬스튜디오]","best":1,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/loevin","o":[["1251","촬영[토탈]",1650000,"20p앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1573","촬영[단품]",1450000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2198","n":"테오그라피","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["가든"],"loc":["서울"],"opt":["단독주택"]},"dw":"https://www.directwedding.co.kr/studio/theography","o":[["1406","촬영[토탈]",1900000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2245","n":"셀럽비비 스튜디오","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/celuvvivi","o":[["1558","촬영[토탈]",1560000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1559","촬영[단품]",1390000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2229","n":"플로우스튜디오","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/flow","o":[["1597","촬영[토탈]",1560000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1514","촬영[단품]",1490000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2275","n":"라흐 스튜디오","best":1,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/rah","o":[["1645","촬영[토탈]",1560000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1646","촬영[단품]",1390000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2262","n":"그림비스튜디오","best":0,"style":"인물중심","ev":["원트웨딩 \"그리너리한 배경의 인물중심 토탈 스튜디오\""],"tag":{},"dw":null,"o":[["1611","촬영[토탈]",1420000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌/촬영 헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2235","n":"w123스튜디오 [디아]","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/w123-dea","o":[["1527","촬영[토탈]",1450000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1767","촬영[단품]",1390000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2311","n":"고야 시그니처 스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"],"opt":["단독주택"]},"dw":"https://www.directwedding.co.kr/studio/goya-signature","o":[["1772","촬영[토탈]",1890000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1773","촬영[비토탈]",1780000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"164","n":"그레이스케일","best":0,"style":"인물중심","ev":["신부야 \"배경을 최소화 한 고급스러운 인물위주\"","결직웨딩 \"깔끔한 인물중심 웨딩사진\""],"tag":{},"dw":null,"o":[["200","촬영[오전]",1790000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2130","n":"더카이스튜디오","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/thekaistudio","o":[["1632","촬영[토탈,단품]_오전",1340000,"20P 1권+20R액자 1개/토탈[드레스 3벌+턱시도 1벌+헤어메이크업 포함] 원본+수정본 데이터 포함",0],["1128","촬영[토탈,단품]_오후",1490000,"20P 1권+20R액자 1개/토탈[드레스 3벌+턱시도 1벌+헤어메이크업 포함] 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2216","n":"라망스튜디오 [드비]","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/lamant","o":[["1526","촬영[토탈]",1490000,"",0],["1480","촬영[단품]",1390000,"",0]]},{"t":"studio","id":"2273","n":"라뮤즈스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/lamuze","o":[["1639","촬영[토탈]_오전",1450000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1640","촬영[토탈]_오후",1560000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2305","n":"라흐 디메이드 스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"],"opt":["커스텀"]},"dw":"https://www.directwedding.co.kr/studio/rahdmade","o":[["1754","촬영[토탈]",1780000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2147","n":"로라스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/laura","o":[["1663","촬영[토탈]",1540000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1179","촬영[단품]",1440000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2255","n":"로렌하우스","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"],"opt":["단독주택"]},"dw":"https://www.directwedding.co.kr/studio/rorenhouse","o":[["1595","촬영[토탈]",1340000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"106","n":"로이스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["가든"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/roi","o":[["1306","촬영[토탈]",1450000,"",0]]},{"t":"studio","id":"2183","n":"루미에르 레브","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/lumierereve","o":[["1381","촬영",1610000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2272","n":"마디브스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/madive","o":[["1636","촬영[B타입 오전]_고객이 업체로 직접 결제-180만원",2640000,"스튜디오 실내+정원 4시간 촬영/20R액자 1개+20P앨범 1권+당일 출력물 5장 제공/촬영의상 최대 4벌[드레스 의상 추가 및 야간촬영 불가]원본수정본포함 원본+수정본 데이터 포함",1],["1637","촬영[C타입 오후]_고객이 업체로 직접 결제-230만원",3140000,"스튜디오 실내+정원+야간씬포함 5시간 촬영/20R액자 1개+30P앨범 1권+당일출력물 5장+메이킹영상 제공/ 촬영의상 최대 5벌 -원본수정본포함 원본+수정본 데이터 포함",1]]},{"t":"studio","id":"2166","n":"메이스튜디오","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/may","o":[["1259","촬영[토탈,단품]",1340000,"20p앨범 1권+20R액자 1개/ 토탈[드레스 3벌+턱시도 1벌+헤어메이크업 포함] 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2278","n":"메종드힐","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/maisondehill","o":[["1655","촬영[오전]",1840000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0],["1656","촬영[오후]",1840000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2252","n":"모노그램스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/monogram","o":[["1588","촬영[토탈]",1440000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1589","촬영[단품]",1390000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2196","n":"미모아스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["야외"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/mimoa","o":[["1404","촬영 [단품/비토탈]",1440000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2226","n":"바로오늘이그날","best":0,"style":"인물중심","ev":["다이렉트웨딩몰 태그 #인물위주"],"tag":{},"dw":null,"o":[["1543","촬영[고객이 업체로 결제]165만원",840000,"20p앨범 1권+20R액자 1개-5시간 촬영 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"1008","n":"바시움 스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["야외"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/basium","o":[["158","촬영",1590000,"",0]]},{"t":"studio","id":"2260","n":"버드투블룸","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["야외"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/budtobloom","o":[["1606","촬영[오전]",1440000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0],["1736","촬영[오후]",1540000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"140","n":"봉스튜디오","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/bong","o":[["192","촬영[단품,토탈]",1490000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1557","야경씬 별도",1060000,"오후 촬영시간만 가능 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2276","n":"부겐빌리아","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/bougain","o":[["1647","촬영",1720000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2249","n":"비마이스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/bemy","o":[["1574","촬영",1540000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"163","n":"세미앙","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["루프탑"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/semia-n","o":[["198","촬영",1890000,"",0]]},{"t":"studio","id":"2267","n":"세인트무드","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/saintmood","o":[["1627","촬영[토탈]",1590000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1628","촬영[단품]",1500000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2312","n":"소에브 스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/soevstudio","o":[["1774","촬영",1490000,"20P앨범 1권+16R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2271","n":"슈가제이 [ST정우]","best":1,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/sugaj","o":[["1638","촬영[토탈]",1290000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1692","촬영[단품]",1240000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"381","n":"스투디오 사이","best":0,"style":"인물중심","ev":["다이렉트웨딩몰 브랜드소개 \"인물중심의 가장 나다운 순간\"","요즘웨딩 \"인물중심 스투디오사이\"","※ 다이렉트웨딩몰 태그에는 #배경위주로도 표기됨"],"tag":{},"dw":null,"o":[["1474","촬영[오전 11시 촬영]",1645000,"20P앨범 1권+20R액자 1개/실내+정원+로드씬 포함 4시간 촬영/촬영의상 최대 5벌 원본+수정본 데이터 포함",0],["1525","촬영[오후 3시 또는 2시 촬영]",1845000,"20P앨범 1권+20R액자 1개/실내+정원+로드씬+야간씬 포함 5시간 촬영/촬영의상 최대 5벌 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2297","n":"스튜디오 고유","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["야외"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/storage-goyou","o":[["1728","촬영[A타입]3시간,의상3벌,11시~14시-고객이 업체로 직접결제[130만원]",2140000,"6P앨범1권[11X14인치]고급액자1개[20X24인치] 작은파일 원본[2천장]수정본포함 *1차 셀렉100컷에 한하여 원본 큰파일제공-야외 근처 로드씬만 가능 원본+수정본 데이터 포함",1],["1729","촬영[B타입]5시간,의상4벌,15시~20시-고객이 업체로 직접결제[170만원]",2540000,"20P앨범1권[11X14인치]고급액자1개[20X24인치] 작은파일 원본[4천장]수정본포함 *1차 셀렉150컷에 한하여 원본 큰파일제공-야외:노을공원or마포대교 원본+수정본 데이터 포함",1]]},{"t":"studio","id":"2254","n":"스튜디오 휴일","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/hueyl","o":[["1594","촬영[토탈]",1540000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2095","n":"식스플로어","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["한옥"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/sixthfloor","o":[["1609","촬영[오전]",1280000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0],["1610","촬영[오후]",1500000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"1089","n":"실버문스튜디오","best":0,"style":"배경중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 배경위주"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/silvermoon","o":[["1020","촬영[토탈]",1440000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2298","n":"아뜰리에포유","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["야외"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/atelierforyou","o":[["1730","촬영",1830000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2313","n":"아오베하임","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/aowheim","o":[["1779","촬영[오전]",1830000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0],["1780","촬영[오후]",2040000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2239","n":"아우드스튜디오","best":0,"style":"인물중심","ev":["마이웨딩스토리 \"인물 중심의 세련된 화보\"","결직웨딩 \"인물중심의 웨딩촬영\""],"tag":{},"dw":null,"o":[["1533","TypeA 오전_고객이 직접 업체로 결제-220만원",3040000,"실내[스튜디오 정원포함]+스튜디오 앞 로드촬영 / 의상 총 4벌[드레스3벌&캐주얼1벌]-전체원본파일,20장 리터칭, 20R액자,20P앨범 원본+수정본 데이터 포함",1],["1612","TypeA 오후_고객이 직접 업체로 결제-260만원",3440000,"실내[스튜디오 정원포함]+야간전구촬영+스튜디오 앞 로드촬영+야간촬영/의상 총 4벌[드레스3벌&캐주얼1벌]-전체원본파일,20장 리터칭,20R액자,20P 앨범 원본+수정본 데이터 포함",1]]},{"t":"studio","id":"2197","n":"아우어스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["가든"],"loc":["서울"],"opt":["단독주택"]},"dw":"https://www.directwedding.co.kr/studio/oursweethome","o":[["1630","촬영[토탈]",1490000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1405","촬영[단품]",1490000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2304","n":"아우어스튜디오 [아우어스위트홈]","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["가든"],"loc":["서울"],"opt":["단독주택"]},"dw":"https://www.directwedding.co.kr/studio/oursweethome","o":[["1752","촬영[토탈]",1540000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2257","n":"아트썸스튜디오","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["비토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/artsome","o":[["1599","촬영",1940000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2204","n":"어뮤즈하우스","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["단독주택"]},"dw":"https://www.directwedding.co.kr/studio/amusehaus","o":[["1435","촬영",1610000,"20P앨범 1권+16R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2316","n":"에이쥬 스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["루프탑"],"loc":["서울"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/azustudio","o":[["1788","촬영",1240000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"134","n":"온뜰에피움","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["한옥"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/pium","o":[["140","촬영[토탈]",1340000,"20P앨범+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1621","촬영[단품]",1240000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2093","n":"원규스튜디오","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["한옥"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/wonkyu","o":[["202","촬영[토탈]",1590000,"",0],["1546","촬영[단품]",1540000,"",0]]},{"t":"studio","id":"2300","n":"제이로그 스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["루프탑"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/stjlog","o":[["1742","촬영",1610000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2293","n":"조안스튜디오","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/joan","o":[["1722","촬영[토탈,단품]오전",1390000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1723","촬영[토탈,단품]오후",1590000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2195","n":"지니어스 스튜디오","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/genius","o":[["1403","촬영[토탈,단품]",1390000,"20P앨범 1권+20R액자 1개/토탈[드레스 3벌+턱시도 1벌+헤어메이크업 포함] 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2319","n":"코얼스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["가든"],"loc":["서울"],"opt":["촬영모니터링"]},"dw":"https://www.directwedding.co.kr/studio/cour","o":[["1804","촬영",1940000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2265","n":"키라포토 스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["비토탈"],"bg":["야외"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/eghun","o":[["1623","촬영",1370000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2263","n":"탱자스튜디오","best":0,"style":"배경중심","ev":["다이렉트 공식 브랜드 소개 \"배경위주의 토탈스튜디오\""],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"]},"dw":"https://www.directwedding.co.kr/studio/taengja","o":[["1614","촬영[토탈]",1690000,"20P앨범 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["1731","촬영[단품]",1640000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"128","n":"테레지아스튜디오","best":0,"style":"인물중심","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물중심"],"tag":{"method":["토탈"],"bg":["루프탑"],"loc":["서울"]},"dw":"https://www.directwedding.co.kr/studio/teresia","o":[["1560","촬영[토탈]",1690000,"20P 1권+20R액자 1개/드레스 3벌+턱시도 1벌+헤어메이크업 포함 원본+수정본 데이터 포함",0],["91","촬영[단품]",1500000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"studio","id":"2227","n":"허밍스튜디오","best":0,"style":"인물+배경","ev":["다이렉트 공식 스튜디오 목록 스타일 필터: 인물+배경"],"tag":{"method":["토탈"],"bg":["야외"],"loc":["경기"],"opt":["단독촬영"]},"dw":"https://www.directwedding.co.kr/studio/humming","o":[["1508","촬영",1830000,"20P앨범 1권+20R액자 1개 원본+수정본 데이터 포함",0]]},{"t":"dress","id":"578","n":"브라이드벨라","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/bridebella","o":[["218","촬영+본식",750000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["219","촬영만",650000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["220","본식만",650000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2126","n":"아뜨레블랑","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/attraitblanc","o":[["1107","촬영+본식",830000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["1108","촬영만",730000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["1109","본식만",730000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2253","n":"에델린 꾸뛰르","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"],"opt":["플러스사이즈보유"]},"dw":"https://www.directwedding.co.kr/dress/edeline","o":[["1591","촬영+본식",960000,"촬영드레스 3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1592","촬영만",850000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1593","본식만",850000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"34","n":"제니벨르","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["러블리"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/jennybelle","o":[["302","촬영+본식",900000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["303","촬영만",800000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["304","본식만",800000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"36","n":"브라이덜수지","best":1,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/bridalsuji","o":[["269","촬영+본식",1070000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["270","촬영만",960000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["271","본식만",960000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2207","n":"렌느브라이덜","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["러블리"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/reinebridal","o":[["1442","촬영+본식",1100000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1444","촬영만",1000000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1443","본식만",1000000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2192","n":"위드브라이드","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/withbride","o":[["1389","촬영+본식",1150000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1391","촬영만",1050000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1390","본식만",1050000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2175","n":"케이트린","best":1,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/katelynn","o":[["1327","촬영+본식",1150000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1329","촬영만",1050000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1328","본식만",1050000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"705","n":"더케네스블랑","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/thekennethblanc","o":[["284","촬영+본식",1200000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["285","촬영만",1100000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["286","본식만",1100000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2231","n":"우아르웨딩","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/wooarr","o":[["1519","촬영+본식",1250000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1521","촬영만",1150000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1520","본식만",1150000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2259","n":"메라키웨딩","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/meraki","o":[["1603","촬영+본식",1290000,"촬영드레스3벌+ 본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1604","촬영만",1180000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1605","본식만",1180000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"543","n":"제이스포사","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["우아"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/jsposa","o":[["281","촬영+본식",1290000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["282","촬영만",1180000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["283","본식만",1180000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2177","n":"보니타베일리","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/bonitabailey","o":[["1348","촬영+본식",1500000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1349","촬영만",1400000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1350","본식만",1400000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"77","n":"모니카블랑쉬","best":1,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/monicablanche","o":[["383","촬영+본식",1500000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["384","촬영만",1400000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["385","본식만",1400000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2266","n":"셀레네웨딩","best":1,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/selene","o":[["1624","촬영+본식",1050000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1625","촬영만",950000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1626","본식만",950000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"65","n":"하우스오브에이미","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/houseofamy","o":[["380","촬영+본식",2500000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["381","촬영만",2190000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["382","본식만",2190000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2289","n":"노바벨리타","best":0,"style":null,"ev":[],"tag":{"origin":["수입"]},"dw":"https://www.directwedding.co.kr/dress/nobabelrita","o":[["1707","촬영+본식-고객이업체로 직접결제-265만원",300000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",1],["1708","촬영-고객이업체로 직접결제-220만원",300000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",1],["1709","본식-고객이업체로 직접결제-220만원",300000,"본식드레스1벌 드레스투어 없이 지정예약 기준",1]]},{"t":"dress","id":"2129","n":"니니슈아","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["수입"]},"dw":"https://www.directwedding.co.kr/dress/ninichoix","o":[["1123","촬영+본식",1290000,"촬영드레스 3벌,본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1125","촬영만",1180000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1124","본식만",1180000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2158","n":"니콜스포사","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["수입"]},"dw":"https://www.directwedding.co.kr/dress/nicolesposa","o":[["1212","촬영+본식",1450000,"촬영드레스 3벌 + 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["1214","촬영만",1300000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1213","본식만",1300000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2251","n":"더에이미","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/theamy","o":[["1585","촬영+본식",1800000,"화이트 3벌+화이트 1벌 드레스투어 없이 지정예약 기준",0],["1586","촬영만",1600000,"화이트 3벌 드레스투어 없이 지정예약 기준",0],["1587","본식만",1600000,"화이트 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"840","n":"도화브라이드","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/dohhwa","o":[["1345","촬영+본식",1500000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1347","촬영만",1400000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1346","본식만",1400000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"1222","n":"디아시 웨딩","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/darcy","o":[["347","촬영+본식",1250000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["348","촬영만",1150000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["349","본식만",1150000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"76","n":"디유드라포엠","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/dieudelapoeme","o":[["1078","촬영+본식",2000000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["1079","촬영만",1800000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["1080","본식만",1800000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2211","n":"디케웨딩","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["유니크"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/tyche","o":[["1459","촬영+본식",1250000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1460","촬영",1150000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1461","본식",1150000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2279","n":"로브마지오","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/robemaggio","o":[["1664","촬영+본식",1100000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1665","촬영만",1000000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1666","본식만",1000000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"60","n":"로우케이x더뷸라","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/leauk","o":[["224","촬영+본식",1180000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["225","촬영만",1070000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["226","본식만",1070000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"89","n":"로자스포사","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["러블리"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/rosasposa","o":[["377","촬영+본식",1220000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["378","촬영만",1000000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["379","본식만",1000000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2280","n":"루비나엘웨딩","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["러블리"],"origin":["국내"],"opt":["플러스사이즈보유"]},"dw":"https://www.directwedding.co.kr/dress/luvinal","o":[["1670","촬영+본식",960000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1669","촬영만",850000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1668","본식만",850000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"274","n":"르네아뜰리에","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["러블리"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/reneatelier","o":[["311","촬영+본식",1180000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["312","촬영만",1070000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["313","본식만",1070000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2181","n":"르블랑 웨딩","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["유니크"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/leblanc","o":[["1369","촬영+본식",1850000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1370","촬영만",1750000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1371","본식만",1750000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"723","n":"리디아브라이드","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/dress0035","o":[["332","촬영+본식",1180000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["333","촬영만",1070000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["334","본식만",1070000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"37","n":"리안마리","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/rianmarie","o":[["341","촬영+본식",1180000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["342","촬영만",1070000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["343","본식만",1070000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2301","n":"마리레나바이블랑","best":0,"style":"실크","ev":["thewedd \"실크와 오간자, 미카도 원단… 미세 비즈 디테일\""],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/marilena","o":[["1743","촬영+본식",900000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["1744","촬영",800000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1745","본식",800000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"54","n":"마리에드오늘","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/marieedeoneul","o":[["260","촬영+본식",1150000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["261","촬영만",1050000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["262","본식만",1050000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2202","n":"마리에제이","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/dress0058","o":[["1423","촬영+본식",850000,"촬영드레스 3벌+본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1424","촬영만",740000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1425","본식만",740000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2286","n":"마틴드마리에","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/matindemariee","o":[["1693","촬영+본식",1300000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1694","촬영만",1200000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1695","본식만",1200000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"275","n":"마틴드세븐","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/matindeseven","o":[["293","촬영+본식",1300000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["294","촬영만",1200000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["295","본식만",1200000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"862","n":"메이제인바이김영주","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/mayjane","o":[["320","촬영+본식",1500000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["321","촬영만",1400000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["322","본식만",1400000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2294","n":"메종올리비아","best":0,"style":"실크+비즈","ev":["kgwed \"실크, 레이스, 비즈 디자인\"","TIERED \"레이스·비즈·실크\""],"tag":{},"dw":null,"o":[["1724","촬영+본식",1700000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1725","촬영만",1500000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1726","본식만",1500000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2270","n":"메종클로이","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["유니크"],"origin":["수입"],"opt":["플러스사이즈보유"]},"dw":"https://www.directwedding.co.kr/dress/maisoncloi","o":[["1633","촬영+본식",1400000,"촬영드레스 3벌+ 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1634","촬영만",1300000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1635","본식만",1300000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"272","n":"발레리아스포사","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/valeriasposa","o":[["323","촬영+본식",1550000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["324","촬영만",1450000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["325","본식만",1450000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2290","n":"벨린 메종드마리에","best":0,"style":"실크+비즈","ev":["웨딩H \"진주 비즈 코르셋과 미카도 실크\", \"미니멀한 실크 드레스\""],"tag":{},"dw":null,"o":[["1710","촬영+본식[베이직라인]고객이업체로 직접결제-330만원",3600000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",1],["1711","촬영[베이직라인]고객이업체로 직접결제-220만원",2500000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",1],["1712","본식[베이직라인]고객이업체로 직접결제-220만원",2500000,"본식드레스1벌 드레스투어 없이 지정예약 기준",1]]},{"t":"dress","id":"81","n":"벨에포크","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/bellepoque","o":[["404","촬영+본식",1900000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["405","촬영만",1750000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["406","본식만",1750000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2220","n":"브라이드로체","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/rochedress","o":[["1496","촬영+본식",1400000,"촬영드레스 3벌+본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1498","촬영만",1290000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1497","본식만",1290000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"42","n":"브라이드메이","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/dress0007","o":[["221","촬영+본식",700000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["222","촬영만",600000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["223","본식만",600000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"237","n":"브라이드영","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/brideyoung","o":[["248","촬영+본식",1050000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["249","촬영만",950000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["250","본식만",950000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2303","n":"브라이드윤","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"],"opt":["플러스사이즈보유"]},"dw":"https://www.directwedding.co.kr/dress/brideyun","o":[["1746","촬영+본식",850000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["1747","촬영만",740000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1748","본식만",740000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"882","n":"브라이드케이","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/bridek","o":[["254","촬영+본식",1050000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["255","촬영만",900000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["256","본식만",900000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2274","n":"블랑코노비아","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/dress0072","o":[["1642","촬영+본식",1200000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1643","촬영만",1100000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1644","본식만",1100000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"277","n":"비비드블랑","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/bbdeblanc","o":[["317","촬영+본식",1400000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["318","촬영만",1200000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["319","본식만",1200000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2281","n":"세인트","best":0,"style":"실크","ev":["thewedd \"모니카블랑쉬가 2024년에 시작한 실크 웨딩드레스 브랜드\""],"tag":{},"dw":null,"o":[["1673","촬영+본식",1300000,"촬영 드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1672","촬영만",1200000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["1671","본식만",1200000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"928","n":"세인트헬레나","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["유니크"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/st-helena","o":[["416","촬영+본식",1350000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["417","촬영만",1200000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["418","본식만",1200000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"760","n":"셀린아뜰리에","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["러블리"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/celineatelier","o":[["374","촬영+본식",1340000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["375","촬영만",1230000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["376","본식만",1230000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2180","n":"스띨레디허","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/styledher","o":[["1366","촬영+본식",1250000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1367","촬영만",1050000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1368","본식만",1050000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2284","n":"시그니처B","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/signature-b","o":[["1678","촬영+본식",1200000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1679","촬영만",1100000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1680","본식만",1100000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"49","n":"아뜰리에 모뉴 [구.아르비체]","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/monu","o":[["1562","촬영+본식",960000,"",0],["1564","촬영만",850000,"",0],["1563","본식만",850000,"",0]]},{"t":"dress","id":"74","n":"아뜰리에로리에","best":0,"style":"실크+비즈","ev":["후기 \"실크, 레이스, 비즈 모두 골고루 잘하는 자체 제작 드레스샵\"","\"잔비즈로 유명한 샵\""],"tag":{},"dw":null,"o":[["365","촬영+본식",2000000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["366","촬영만",1900000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["367","본식만",1900000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2190","n":"아이테오","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/aiteo","o":[["1383","촬영+본식",1800000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1384","촬영만",1700000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1385","본식만",1700000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"33","n":"안나스포사","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/annasposa","o":[["1104","촬영+본식",1100000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["1105","촬영만",1000000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["1106","본식만",1000000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"221","n":"알렉산드라","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/alexandra","o":[["359","촬영+본식",1500000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["360","촬영만",1400000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["361","본식만",1400000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"742","n":"에스메랄다","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["유니크"],"origin":["수입"]},"dw":"https://www.directwedding.co.kr/dress/esmeralda","o":[["428","촬영+본식",2450000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["429","촬영만",2150000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["430","본식만",2150000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"86","n":"엔조최재훈","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/enzo","o":[["419","촬영+본식[고객이직접 결제-390만원]",4200000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",1],["420","촬영[고객이직접 결제-300만원",3300000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",1],["421","본식[고객이직접 결제-300만원]",3300000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",1]]},{"t":"dress","id":"2310","n":"엘리브브라이덜","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["유니크"],"origin":["수입"]},"dw":"https://www.directwedding.co.kr/dress/theaurum","o":[["1764","촬영+본식-고객이업체로 직접결제 340만원",3700000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",1],["1765","촬영만-고객이업체로 직접결제 308만원",3380000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",1],["1766","본식만-고객이업체로 직접결제 308만원",3380000,"본식드레스1벌 드레스투어 없이 지정예약 기준",1]]},{"t":"dress","id":"1201","n":"장다인웨딩","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/jangdain","o":[["1302","촬영+본식",850000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1304","촬영만",750000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1303","본식만",750000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"281","n":"제이미브라이드","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/jaymibride","o":[["389","촬영+본식",2050000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["390","촬영만",1800000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["391","본식만",1800000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2153","n":"조슈아벨브라이덜","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/joshuabelle","o":[["1256","촬영+본식",1400000,"",0],["1257","촬영만",1300000,"",0],["1258","본식만",1300000,"",0]]},{"t":"dress","id":"273","n":"줄리엣발코니","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["러블리"],"origin":["국내"],"opt":["플러스사이즈보유"]},"dw":"https://www.directwedding.co.kr/dress/julietbalcony","o":[["257","촬영+본식",900000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["258","촬영만",800000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["259","본식만",800000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"27","n":"쥬빌리브라이드","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/jubilee","o":[["1130","촬영+본식",1970000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1131","촬영만",1840000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1132","본식만",1840000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"704","n":"카이라바이장 [구.카이라브라이덜]","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["우아"],"origin":["수입"]},"dw":"https://www.directwedding.co.kr/dress/kyrabyjang","o":[["329","촬영+본식",1400000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["330","촬영만",1200000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["331","본식만",1200000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2206","n":"크리드제이","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["유니크"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/creedj","o":[["1439","촬영+본식",1500000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["1440","촬영",1400000,"촬영드레스3벌 드레스투어 없이 지정예약 기준",0],["1441","본식",1400000,"본식드레스1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"2291","n":"테오마이","best":0,"style":"실크","ev":["다이렉트 공식 드레스 목록 소재 필터: 실크위주"],"tag":{"mood":["우아"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/teomai","o":[["1713","촬영+본식",2060000,"촬영드레스 3벌 + 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["1714","촬영만",1840000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["1715","본식만",1840000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"58","n":"펠리스노비아","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/feliznovia","o":[["236","촬영+본식",1200000,"촬영드레스 3벌, 본식드레스 1벌 드레스투어 없이 지정예약 기준",0],["237","촬영만",1100000,"촬영드레스 3벌 드레스투어 없이 지정예약 기준",0],["238","본식만",1100000,"본식드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"672","n":"폴라리스웨딩","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["유니크"],"origin":["국내+수입"]},"dw":"https://www.directwedding.co.kr/dress/polaris","o":[["362","촬영+본식",1100000,"촬영 드레스 3벌, 본식 드레스 1벌 드레스투어 없이 지정예약 기준",0],["363","촬영만",1000000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["364","본식만",1000000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"dress","id":"278","n":"플로렌스","best":0,"style":"비즈","ev":["다이렉트 공식 드레스 목록 소재 필터: 비즈위주"],"tag":{"mood":["화려"],"origin":["국내"]},"dw":"https://www.directwedding.co.kr/dress/florence","o":[["353","촬영+본식",1500000,"촬영드레스3벌+본식드레스1벌 드레스투어 없이 지정예약 기준",0],["354","촬영만",1400000,"촬영 드레스 3벌 드레스투어 없이 지정예약 기준",0],["355","본식만",1400000,"본식 드레스 1벌 드레스투어 없이 지정예약 기준",0]]},{"t":"makeup","id":"2179","n":"치치라보","best":1,"style":"배우상","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 음영메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/chichilabo","o":[["1360","촬영+본식[부원장 2회]",1020000,"헤어+메이크업[2회]",0],["1361","본식[부원장 1회]",850000,"헤어+메이크업[1회]",0],["1362","촬영[부원장 1회]",850000,"헤어+메이크업[1회]",0],["1363","촬영+본식[원장 2회]",1120000,"헤어+메이크업[2회]",0],["1364","본식[원장 1회]",900000,"헤어+메이크업[1회]",0],["1365","촬영[원장 1회]",900000,"헤어+메이크업[1회]",0],["1737","촬영+본식[실장 2회]",920000,"헤어+메이크업[2회]",0],["1738","본식[실장 1회]",820000,"헤어+메이크업[1회]",0],["1739","리허설[실장 1회]",820000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2182","n":"헤움","best":1,"style":"과즙","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 과즙메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/heumm","o":[["1380","촬영+본식[실장 2회]",900000,"헤어+메이크업[2회]",0],["1379","본식[실장 1회]",800000,"헤어+메이크업[1회]",0],["1378","촬영[실장 1회]",800000,"헤어+메이크업[1회]",0],["1377","촬영+본식[부원장 2회]",1000000,"헤어+메이크업[2회]",0],["1376","본식[부원장 1회]",850000,"헤어+메이크업[1회]",0],["1375","촬영[부원장 1회]",850000,"헤어+메이크업[1회]",0],["1374","촬영+본식[원장 2회]",1100000,"헤어+메이크업[2회]",0],["1373","본식[원장 1회]",900000,"헤어+메이크업[1회]",0],["1372","촬영[원장 1회]",900000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"182","n":"히엘","best":1,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/hiel","o":[["758","촬영+본식[실장 2회]",850000,"헤어+메이크업[2회]",0],["764","본식[실장 1회]",780000,"헤어+메이크업[1회]",0],["761","촬영[실장 1회]",780000,"헤어+메이크업[1회]",0],["759","촬영+본식[부원장 2회]",900000,"헤어+메이크업[2회]",0],["765","본식[부원장 1회]",830000,"헤어+메이크업[1회]",0],["762","촬영[부원장 1회]",830000,"헤어+메이크업[1회]",0],["1324","촬영+본식[원장 2회]",950000,"헤어+메이크업[2회]",0],["1326","본식[원장 1회]",880000,"헤어+메이크업[1회]",0],["1325","촬영[원장 1회]",880000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2250","n":"메이븐","best":1,"style":"배우상","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 음영메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/maven","o":[["1579","촬영+본식[실장 2회]",950000,"헤어+메이크업[2회]",0],["1582","본식[실장 1회]",820000,"헤어+메이크업[1회]",0],["1581","촬영[실장 1회]",820000,"헤어+메이크업[1회]",0],["1580","촬영+본식[부원장 2회]",1050000,"헤어+메이크업[2회]",0],["1584","본식[부원장 1회]",920000,"헤어+메이크업[1회]",0],["1583","촬영[부원장 1회]",920000,"헤어+메이크업[1회]",0],["1768","촬영+본식[원장 2회]",1280000,"헤어+메이크업[2회]",0],["1769","본식[원장 1회]",1000000,"헤어+메이크업[1회]",0],["1770","촬영[원장 1회]",1000000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2212","n":"겐그레아","best":1,"style":"과즙","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 과즙메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/cenchrea","o":[["1462","촬영+본식[부원장 2회]",930000,"헤어+메이크업[2회]",0],["1465","본식[부원장 1회]",830000,"헤어+메이크업[1회]",0],["1464","촬영[부원장 1회]",830000,"헤어+메이크업[1회]",0],["1463","촬영+본식[원장 2회]",980000,"헤어+메이크업[2회]",0],["1467","본식[원장 1회]",880000,"헤어+메이크업[1회]",0],["1466","촬영[원장 1회]",880000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2174","n":"제이와이","best":1,"style":"배우상","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 음영메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/jywedding","o":[["1313","촬영+본식[실장 2회]",800000,"헤어+메이크업[2회]",0],["1317","본식[실장 1회]",750000,"헤어+메이크업[1회]",0],["1316","촬영[실장 1회]",750000,"헤어+메이크업[1회]",0],["1314","촬영+본식[부원장 2회]",900000,"헤어+메이크업[2회]",0],["1319","본식[부원장 1회]",800000,"헤어+메이크업[1회]",0],["1318","촬영[부원장 1회]",800000,"헤어+메이크업[1회]",0],["1315","촬영+본식[원장 2회]",1060000,"헤어+메이크업[2회]",0],["1321","본식[원장 1회]",950000,"헤어+메이크업[1회]",0],["1320","촬영[원장 1회]",950000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2121","n":"로나 [구.드니]","best":1,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/lona","o":[["1081","촬영+본식[실장 2회]",950000,"헤어+메이크업[2회]",0],["1279","본식[실장 1회]",800000,"헤어+메이크업[1회]",0],["1086","촬영[실장 1회]",800000,"헤어+메이크업[1회]",0],["1083","촬영+본식[부원장 2회]",1060000,"헤어+메이크업[2회]",0],["1280","본식[부원장 1회]",900000,"헤어+메이크업[1회]",0],["1087","촬영[부원장 1회]",900000,"헤어+메이크업[1회]",0],["1084","촬영+본식[원장 2회]",1170000,"헤어+메이크업[2회]",0],["1281","본식[원장 1회]",1000000,"헤어+메이크업[1회]",0],["1089","촬영[원장 1회]",1000000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2248","n":"앤드뮤","best":1,"style":"과즙","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 과즙메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/andmu","o":[["1567","촬영+본식[부원장 2회]",1050000,"헤어+메이크업[2회]",0],["1570","본식[부원장 1회]",950000,"헤어+메이크업[1회]",0],["1569","촬영[부원장 1회]",950000,"헤어+메이크업[1회]",0],["1568","촬영+본식[원장 2회]",1100000,"헤어+메이크업[2회]",0],["1572","본식[원장 1회]",1000000,"헤어+메이크업[1회]",0],["1571","촬영[원장 1회]",1000000,"헤어+메이크업[1회]",0],["1749","촬영+본식[실장 2회]",1000000,"헤어+메이크업[2회]",0],["1750","본식[실장 1회]",880000,"헤어+메이크업[1회]",0],["1751","본식[실장 1회]",880000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2176","n":"김활란뮤제네프","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/museeneuf","o":[["1340","촬영+본식[실장 2회]",1280000,"헤어+메이크업[2회]",0],["1339","본식[실장 1회]",950000,"헤어+메이크업[1회]",0],["1338","촬영[실장 1회]",950000,"헤어+메이크업[1회]",0],["1337","촬영+본식[부원장 2회]",1390000,"헤어+메이크업[2회]",0],["1336","본식[부원장 1회]",1000000,"헤어+메이크업[1회]",0],["1335","촬영[부원장 1회]",1000000,"헤어+메이크업[1회]",0],["1334","촬영+본식[원장 2회]",1500000,"헤어+메이크업[2회]",0],["1333","본식[원장 1회]",1050000,"헤어+메이크업[1회]",0],["1332","촬영[원장 1회]",1050000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2178","n":"KJ스타일","best":0,"style":"배우상","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 음영메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/kjstyle","o":[["1351","촬영+본식[실장 2회]",1060000,"헤어+메이크업[2회]",0],["1354","본식[실장 1회]",840000,"헤어+메이크업[1회]",0],["1355","촬영[실장 1회]",840000,"헤어+메이크업[1회]",0],["1352","촬영+본식[부원장 2회]",1280000,"헤어+메이크업[2회]",0],["1356","본식[부원장 1회]",950000,"헤어+메이크업[1회]",0],["1357","촬영[부원장 1회]",950000,"헤어+메이크업[1회]",0],["1353","촬영+본식[원장 2회]",1700000,"헤어+메이크업[2회]",0],["1358","본식[원장 1회]",1170000,"헤어+메이크업[1회]",0],["1359","촬영[원장 1회]",1170000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2193","n":"고센뷰티","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/goshen","o":[["1395","촬영+본식[부원장 2회]",950000,"헤어+메이크업[2회]",0],["1396","본식[부원장 1회]",750000,"헤어+메이크업[1회]",0],["1397","촬영[부원장 1회]",750000,"헤어+메이크업[1회]",0],["1398","촬영+본식[원장 2회]",1000000,"헤어+메이크업[2회]",0],["1399","본식[원장 1회]",800000,"헤어+메이크업[1회]",0],["1400","촬영[원장 1회]",800000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"226","n":"김선진끌로에","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/makeup0007","o":[["1468","촬영+본식[부원장 2회]",1050000,"헤어+메이크업[2회]",0],["1470","본식[부원장 1회]",900000,"헤어+메이크업[1회]",0],["1469","촬영[부원장 1회]",900000,"헤어+메이크업[1회]",0],["939","촬영+본식[원장 2회]",1100000,"헤어+메이크업[2회]",0],["943","본식[원장 1회]",950000,"헤어+메이크업[1회]",0],["941","촬영[원장 1회]",950000,"헤어+메이크업[1회]",0],["1801","촬영+본식[실장 2회]",1000000,"헤어+메이크업[2회]",0],["1802","본식[실장 1회]",840000,"헤어+메이크업[1회]",0],["1803","촬영[실장 1회]",840000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"293","n":"김청경헤어페이스","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/makeup0010","o":[["1133","촬영+본식[실장 2회]",1400000,"헤어+메이크업[2회]",0],["1136","본식[실장 1회]",1060000,"헤어+메이크업[1회]",0],["1135","촬영[실장 1회]",1060000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"174","n":"꾸띠원","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/cuteeone","o":[["785","촬영+본식[실장 2회]",840000,"헤어+메이크업[2회]",0],["789","본식[실장 1회]",660000,"헤어+메이크업[1회]",0],["788","촬영[실장 1회]",660000,"헤어+메이크업[1회]",0],["786","촬영+본식[부원장 2회]",900000,"헤어+메이크업[2회]",0],["791","본식[부원장 1회]",760000,"헤어+메이크업[1회]",0],["790","촬영[부원장 1회]",760000,"헤어+메이크업[1회]",0],["787","촬영+본식[원장 2회]",1050000,"헤어+메이크업[2회]",0],["793","본식[원장 1회]",830000,"헤어+메이크업[1회]",0],["792","촬영[원장 1회]",830000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2318","n":"디오드 청담","best":0,"style":"뽀용","ev":["다이렉트 공식 \"맑고 깨끗한 피부 표현 중심, 자연스럽고 세련된\""],"tag":{},"dw":"https://www.directwedding.co.kr/makeup/diod","o":[["1792","촬영+본식[실장 2회]",950000,"헤어+메이크업[2회]",0],["1793","본식[실장 1회]",800000,"헤어+메이크업[1회]",0],["1794","촬영[실장 1회]",800000,"헤어+메이크업[1회]",0],["1795","촬영+본식[부원장 2회]",1050000,"헤어+메이크업[2회]",0],["1796","본식[부원장 1회]",850000,"헤어+메이크업[1회]",0],["1797","촬영[부원장 1회]",850000,"헤어+메이크업[1회]",0],["1798","촬영+본식[원장 2회]",1150000,"헤어+메이크업[2회]",0],["1799","본식[원장 1회]",900000,"헤어+메이크업[1회]",0],["1800","촬영[원장 1회]",900000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2200","n":"라라피엠","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/makeup0028","o":[["1408","촬영+본식[부원장 2회]",1090000,"헤어+메이크업[2회]",0],["1409","본식[부원장 1회]",980000,"헤어+메이크업[1회]",0],["1410","촬영[부원장 1회]",980000,"헤어+메이크업[1회]",0],["1411","촬영+본식[원장 2회]",1200000,"헤어+메이크업[2회]",0],["1412","본식[원장 1회]",1080000,"헤어+메이크업[1회]",0],["1413","촬영[원장 1회]",1080000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2203","n":"로쉬","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/rosh","o":[["1426","촬영+본식[실장 2회]",950000,"헤어+메이크업[2회]",0],["1427","본식[실장 1회]",850000,"헤어+메이크업[1회]",0],["1428","촬영[실장 2회]",850000,"헤어+메이크업[1회]",0],["1429","촬영+본식[부원장 2회]",1050000,"헤어+메이크업[2회]",0],["1430","본식[부원장 1회]",950000,"헤어+메이크업[1회]",0],["1431","촬영[부원장 1회]",950000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2264","n":"밈 웨딩","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/mimm","o":[["1615","촬영+본식[부원장 2회]",1300000,"헤어+메이크업[2회]",0],["1617","본식[부원장 1회]",1100000,"헤어+메이크업[1회]",0],["1616","촬영[부원장 1회]",1100000,"헤어+메이크업[1회]",0],["1618","촬영+본식[원장 2회]",1390000,"헤어+메이크업[2회]",0],["1620","본식[원장 1회]",1200000,"헤어+메이크업[1회]",0],["1619","촬영[원장 1회]",1200000,"헤어+메이크업[1회]",0],["1755","촬영+본식[실장 2회]",1200000,"헤어+메이크업[2회]",0],["1756","본식[실장 1회]",1000000,"헤어+메이크업[1회]",0],["1757","리허설[실장 1회]",1000000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2285","n":"벨드무아 [구.부티크벨]","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["베이스부터직급진행"]},"dw":"https://www.directwedding.co.kr/makeup/boutiquebelle","o":[["1681","촬영+본식[실장 2회]",840000,"헤어+메이크업[2회]",0],["1682","본식[실장 1회]",750000,"헤어+메이크업[1회]",0],["1683","촬영[실장 1회]",750000,"헤어+메이크업[1회]",0],["1684","촬영+본식[부원장 2회]",950000,"헤어+메이크업[2회]",0],["1685","본식[부원장 1회]",840000,"헤어+메이크업[1회]",0],["1686","촬영[부원장 1회]",840000,"헤어+메이크업[1회]",0],["1687","촬영+본식[원장 2회]",1060000,"헤어+메이크업[2회]",0],["1688","본식[원장 1회]",950000,"헤어+메이크업[1회]",0],["1689","촬영[원장 1회]",950000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"292","n":"보이드바이박철","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/voidbyparkchul","o":[["963","촬영+본식[부원장 2회]",1000000,"헤어+메이크업[2회]",0],["969","본식[부원장 1회]",950000,"헤어+메이크업[1회]",0],["966","촬영[부원장 1회]",950000,"헤어+메이크업[1회]",0],["964","촬영+본식[원장 2회]",1050000,"헤어+메이크업[2회]",0],["970","본식[원장 1회]",980000,"헤어+메이크업[1회]",0],["967","촬영[원장 1회]",980000,"헤어+메이크업[1회]",0],["1733","촬영+본식[실장 2회]",950000,"헤어+메이크업[2회]",0],["1734","본식[실장 1회]",840000,"헤어+메이크업[1회]",0],["1735","촬영[실장 1회]",840000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2258","n":"봉살롱","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{},"dw":"https://www.directwedding.co.kr/makeup/bongsalon","o":[["1600","촬영+본식[원장 2회]",1170000,"헤어+메이크업[2회]",0],["1602","본식[원장 1회]",950000,"헤어+메이크업[1회]",0],["1601","촬영[원장 1회]",950000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"695","n":"비기닝","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["단독룸"]},"dw":"https://www.directwedding.co.kr/makeup/beginning","o":[["821","촬영+본식[실장 2회]",880000,"헤어+메이크업[2회]",0],["827","본식[실장 1회]",800000,"헤어+메이크업[1회]",0],["824","촬영[실장 1회]",800000,"헤어+메이크업[1회]",0],["822","촬영+본식[부원장 2회]",900000,"헤어+메이크업[2회]",0],["828","본식[부원장 1회]",850000,"헤어+메이크업[1회]",0],["825","촬영[부원장 1회]",850000,"헤어+메이크업[1회]",0],["823","촬영+본식[원장 2회]",950000,"헤어+메이크업[2회]",0],["829","본식[원장 1회]",900000,"헤어+메이크업[1회]",0],["826","촬영[원장 1회]",900000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2209","n":"설영","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{},"dw":"https://www.directwedding.co.kr/makeup/seolyoung","o":[["1445","촬영+본식[실장]",1120000,"헤어+메이크업[2회]",0],["1448","본식[실장]",950000,"헤어+메이크업[1회]",0],["1449","촬영[실장]",950000,"헤어+메이크업[1회]",0],["1446","촬영+본식[부원장]",1260000,"헤어+메이크업[2회]",0],["1450","본식[부원장]",1000000,"헤어+메이크업[1회]",0],["1451","촬영[부원장]",1000000,"헤어+메이크업[1회]",0],["1447","촬영+본식[원장]",1390000,"헤어+메이크업[2회]",0],["1452","본식[원장]",1100000,"헤어+메이크업[1회]",0],["1453","촬영[원장]",1100000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"737","n":"신오키새날","best":0,"style":"배우상","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 음영메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/shinokisenal","o":[["767","촬영+본식[실장 2회]",730000,"헤어+메이크업[2회]",0],["768","촬영[실장1회]",650000,"헤어+메이크업[1회]",0],["769","본식[실장1회]",650000,"헤어+메이크업[1회]",0],["770","촬영+본식[부원장 2회]",780000,"헤어+메이크업[2회]",0],["771","촬영[부원장1회]",700000,"헤어+메이크업[1회]",0],["772","본식[부원장1회]",700000,"헤어+메이크업[1회]",0],["773","촬영+본식[원장 2회]",840000,"헤어+메이크업[2회]",0],["774","촬영[원장1회]",750000,"헤어+메이크업[1회]",0],["775","본식[원장1회]",750000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"949","n":"쌤시크 블랙","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/makeup0014","o":[["929","촬영+본식[2회]부원장",1060000,"",0],["934","촬영[1회]부원장",900000,"",0],["935","본식[1회]부원장",900000,"",0]]},{"t":"makeup","id":"893","n":"알루","best":0,"style":"과즙","ev":["더퍼스트홀 \"자연스러운 과즙 메이크업 알루\""],"tag":{},"dw":"https://www.directwedding.co.kr/makeup/alru","o":[["944","촬영+본식[실장 2회]",900000,"헤어+메이크업[2회]",0],["950","본식[실장 1회]",800000,"헤어+메이크업[1회]",0],["947","촬영[실장 1회]",800000,"헤어+메이크업[1회]",0],["945","촬영+본식[부원장 2회]",950000,"헤어+메이크업[2회]",0],["951","본식[부원장 1회]",850000,"헤어+메이크업[1회]",0],["948","촬영[부원장 1회]",850000,"헤어+메이크업[1회]",0],["946","촬영+본식[원장 2회]",1250000,"헤어+메이크업[2회]",0],["952","본식[원장 1회]",1000000,"헤어+메이크업[1회]",0],["949","촬영[원장 1회]",1000000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2292","n":"에스토브","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["베이스부터직급진행"]},"dw":"https://www.directwedding.co.kr/makeup/stob","o":[["1716","촬영+본식[실장 2회]",1170000,"헤어+메이크업[2회]",0],["1717","본식[실장 1회]",950000,"헤어+메이크업[1회]",0],["1718","촬영[실장 1회]",950000,"헤어+메이크업[1회]",0],["1719","촬영+본식[원장 2회]",1400000,"헤어+메이크업[2회]",0],["1720","본식[원장 1회]",1200000,"헤어+메이크업[1회]",0],["1721","촬영[원장 1회]",1200000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"2201","n":"유림메이크업앤헤어","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["단독룸"]},"dw":"https://www.directwedding.co.kr/makeup/urim","o":[["1417","촬영+본식[부원장]",1060000,"헤어+메이크업[2회]",0],["1419","본식[부원장]",950000,"헤어+메이크업[1회]",0],["1420","촬영[부원장]",950000,"헤어+메이크업[1회]",0],["1418","촬영+본식[원장]",1170000,"헤어+메이크업[2회]",0],["1421","본식[원장]",1060000,"헤어+메이크업[1회]",0],["1422","촬영[원장]",1060000,"헤어+메이크업[1회]",0],["1775","촬영+본식[실장]",950000,"헤어+메이크업[2회]",0],["1776","본식[실장]",870000,"헤어+메이크업[1회]",0],["1777","촬영[실장]",870000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"1219","n":"이엘헤어메이크업","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/makeup0017","o":[["1310","촬영+본식[원장 2회]",1000000,"헤어+메이크업[2회]",0],["1312","본식[원장 1회]",800000,"헤어+메이크업[1회]",0],["1311","촬영[원장 1회]",800000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"375","n":"제니하우스","best":0,"style":"배우상","ev":["메이크업 정리 \"고급·단아·우아, 은은한 음영\""],"tag":{},"dw":"https://www.directwedding.co.kr/makeup/jennyhouse","o":[["995","촬영+본식[실장 2회]",1150000,"헤어+메이크업[2회]",0],["1001","본식[실장 1회]",870000,"헤어+메이크업[1회]",0],["998","촬영[실장 1회]",870000,"헤어+메이크업[1회]",0],["996","촬영+본식[부원장 2회]",1250000,"헤어+메이크업[2회]",0],["1002","본식[부원장 1회]",950000,"헤어+메이크업[1회]",0],["999","촬영[부원장 1회]",950000,"헤어+메이크업[1회]",0],["997","촬영+본식[원장 2회]",1350000,"헤어+메이크업[2회]",0],["1003","본식[원장 1회]",1050000,"헤어+메이크업[1회]",0],["1000","촬영[원장 1회]",1050000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"177","n":"제이바이로이스타","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/jbyloistaa","o":[["776","촬영+본식[실장 2회]",730000,"헤어+메이크업[2회]",0],["778","본식[실장 1회]",650000,"헤어+메이크업[1회]",0],["777","촬영[실장 1회]",650000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"1124","n":"조이187","best":0,"style":"과즙","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 과즙메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/makeup0016","o":[["852","촬영+본식[부원장 2회]",1250000,"",0],["858","본식[부원장 1회]",900000,"",0],["855","촬영[부원장 1회]",900000,"",0],["853","촬영+본식[원장 2회]",1350000,"",0],["859","본식[원장 1회]",1000000,"",0],["856","촬영[원장 1회]",1000000,"",0]]},{"t":"makeup","id":"2287","n":"청담어썸","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/ceongdameosseom","o":[["1696","촬영+본식[실장]",1150000,"",0],["1697","촬영+본식[부원장]",1250000,"",0],["1698","촬영+본식[원장]",1350000,"",0],["1699","촬영만[실장]",840000,"",0],["1700","본식만[실장]",840000,"",0],["1701","촬영만[부원장]",950000,"",0],["1702","본식만[부원장]",950000,"",0],["1703","촬영만[원장]",1050000,"",0],["1704","본식만[원장]",1050000,"",0]]},{"t":"makeup","id":"2315","n":"케이트뷰티","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{},"dw":"https://www.directwedding.co.kr/makeup/k-beauty","o":[["1782","촬영+본식[실장 2회]",650000,"헤어+메이크업[2회]",0],["1783","촬영[실장1회]",580000,"헤어+메이크업[1회]",0],["1784","본식[실장1회]",580000,"헤어+메이크업[1회]",0],["1785","촬영+본식[부원장 2회]",730000,"헤어+메이크업[2회]",0],["1786","촬영[부원장1회]",620000,"헤어+메이크업[1회]",0],["1787","본식[부원장1회]",620000,"헤어+메이크업[1회]",0]]},{"t":"makeup","id":"972","n":"플리페","best":0,"style":"뽀용","ev":["다이렉트 공식 메이크업 목록 스타일 필터: 내추럴메이크업 (표기: 내추럴→뽀용, 과즙→과즙, 음영→배우상)"],"tag":{"opt":["담당자 지정 가능"]},"dw":"https://www.directwedding.co.kr/makeup/pllipe","o":[["887","촬영+본식[부원장 2회]",840000,"헤어+메이크업[2회]",0],["891","본식[부원장 1회]",730000,"헤어+메이크업[1회]",0],["889","촬영[부원장 1회]",730000,"헤어+메이크업[1회]",0],["888","촬영+본식[원장 2회]",950000,"헤어+메이크업[2회]",0],["892","본식[원장 1회]",780000,"헤어+메이크업[1회]",0],["890","촬영[원장 1회]",780000,"헤어+메이크업[1회]",0]]},{"t":"pic","id":"2154","n":"구호","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1209","본식사진",790000,"합본 40p 1권, 원판 10p 2권 , 신부대기실부터촬영, 원본 포함",0]]},{"t":"pic","id":"2142","n":"까미유스냅","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1155","본식사진",650000,"합본50P-1권+미니앨범 50P-2권[신부대기실~]원본+수정본=22만원",0]]},{"t":"pic","id":"2163","n":"더블유브릿지","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1239","본식사진[일반형]",520000,"합본 50p 1권+원판 10p 2권, 신부대기실부터 촬영",0]]},{"t":"pic","id":"2237","n":"더스냅","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1529","본식스냅",500000,"합본70P 1권+미니 70P 합본 2권[신부대기실부터~]",0]]},{"t":"pic","id":"2122","n":"더화려한스냅","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1099","본식사진",1250000,"합본(스냅+원판)15*10 80P 1권 + 합본(스냅+원판)12*8 80P 2권",0]]},{"t":"pic","id":"2308","n":"리엘로 스냅","best":1,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1762","본식스냅",300000,"합본40P 1권[15X11]+미니앨범 40P[11X8]2권 신부대기실부터 촬영~",0]]},{"t":"pic","id":"2159","n":"릴리안나스냅","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1215","본식사진",1330000,"원판스냅 합본 80P1권(14x11),화보집80P 2권(11x8.5)[2인촬영]-메이크업부터촬영",0]]},{"t":"pic","id":"2221","n":"바시움 루미에르","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1500","본식사진",1120000,"스냅 60p 1권+원판 10p 3권, 메이크업샵부터 촬영[2인]",0]]},{"t":"pic","id":"2309","n":"바이모먼트 스냅","best":1,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1763","본식스냅",550000,"합본50P 1권[15X11]+미니앨범 50P 2권[11X8] 신부대기실 촬영~",0]]},{"t":"pic","id":"119","n":"사계절스튜디오","best":1,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1042","본식스냅",200000,"합본40P 1권+원판10P 2권 신부대기실부터 촬영~",0]]},{"t":"pic","id":"2133","n":"서준스타일","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1139","본식사진",220000,"원판스냅 합본 40P 1권,미니앨범40P 2권[신부대기실부터]",0]]},{"t":"pic","id":"505","n":"소호스튜디오","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1322","본식사진",900000,"합본70P 1권+합본70P 2권[11.5*9]신부대기실~폐백촬영",0]]},{"t":"pic","id":"147","n":"언아더데이","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1033","본식사진[업체로 직접 결제]",1250000,"스냅+원판 80P 1권+합본 80P 미니 2권, 신부대기실부터-예식종료까지[1인촬영]",1]]},{"t":"pic","id":"269","n":"원규 소울그라피","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1060","본식사진",800000,"합본 30P 1권+미니합본 2권, 신부대기실부터 촬영, 원본CD 포함, 1인 촬영",0]]},{"t":"pic","id":"2189","n":"유앤아이필름","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1382","본식사진",600000,"60p 합본 1권 + 원판 10p 2권 (신부대기실~~)",0]]},{"t":"pic","id":"2222","n":"유어데이","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1501","본식사진",400000,"합본[스냅+원판]40P 1권, 원판 10P 2권[신부대기실~]",0]]},{"t":"pic","id":"2214","n":"제이필포토","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1477","본식사진",500000,"스냅합본50P +미니앨범 50P 2권[1인] 신부대기실~",0]]},{"t":"pic","id":"744","n":"지엔느","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1017","본식스냅",200000,"합본 40p 1권+합본 미니앨범 2권, 신부대기실부터 촬영, 원본CD 포함",0]]},{"t":"pic","id":"813","n":"파파라치 스튜디오","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1016","본식스냅",200000,"합본 40p 1권+합본 미니앨범 40p 2권, 신부대기실부터 촬영",0]]},{"t":"pic","id":"2223","n":"퍼스트모션","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1502","본식사진",730000,"합본 70P 1권+원판10P 2권[신부대기실~]원본+앨범수정본 포함",0]]},{"t":"pic","id":"2261","n":"프롤로그스튜디오","best":0,"style":null,"ev":[],"tag":{},"dw":null,"o":[["1613","본식스냅",600000,"합본60P1권+원판10P2권본[원본포함]신부대기실부터~",0]]}],"stats":{"month":"2026-10","areas17":["전국","수도권","비수도권","서울(강남)","서울(강남외)","부산","대구","인천","전남광주","대전","울산","경기도","강원도","충청도","전북","경상도","제주도"],"areas7":["전국","수도권","비수도권","서울","경인","4대 광역시·통합특별시","이외 지역"],"groups":[{"key":"sdm","label":"스드메 패키지","desc":"스튜디오 + 드레스 + 메이크업 (계약금액)","items":[{"n":"계약금액","d":[[200.0,249.0,300.0,358.0,450.0,316.9,1765],[190.0,250.0,342.0,440.0,590.0,363.8,667],[209.0,240.0,289.0,338.0,370.0,288.3,1098],[205.0,270.0,350.0,450.0,594.0,388.5,546],[340.0,385.0,598.0,598.0,598.0,506.8,10],[155.0,200.0,280.0,300.0,392.0,273.8,183],[220.0,240.0,262.0,300.0,380.0,284.3,208],[178.0,178.0,219.0,222.0,274.0,217.2,73],[250.0,300.0,320.0,350.0,400.0,326.2,162],[230.0,259.0,259.0,320.0,341.0,282.7,62],[207.0,210.0,230.0,240.0,300.0,230.7,51],[189.0,230.0,259.0,275.0,297.0,252.8,38],[101.0,220.0,243.0,260.0,260.0,227.9,55],[200.0,230.0,274.0,314.0,340.0,273.3,189],[260.0,300.0,343.0,360.0,396.0,333.8,170],[166.0,166.0,251.0,300.0,300.0,237.7,18],[null,null,null,null,null,null,0]]}],"a":17},{"key":"dm","label":"드메 패키지","desc":"드레스 + 메이크업 (계약금액)","items":[{"n":"계약금액","d":[[99.0,140.0,180.0,200.0,250.0,175.4,655],[99.0,133.0,177.0,220.0,280.0,185.2,297],[98.0,140.0,180.0,189.0,250.0,167.3,358],[99.0,150.0,200.0,250.0,350.0,199.5,218],[110.0,110.0,110.0,null,null,121.7,3],[89.0,89.0,180.0,180.0,180.0,151.9,77],[105.0,119.0,150.0,170.0,183.0,145.5,66],[100.0,100.0,130.0,140.0,170.0,129.3,14],[180.0,180.0,180.0,200.0,250.0,194.9,37],[170.0,250.0,250.0,250.0,250.0,236.7,18],[100.0,100.0,180.0,220.0,220.0,165.6,25],[100.0,132.0,150.0,180.0,200.0,150.8,62],[126.0,150.0,180.0,180.0,180.0,162.5,32],[80.0,140.0,170.0,230.0,250.0,175.0,64],[140.0,140.0,170.0,189.0,206.0,169.3,26],[290.0,290.0,290.0,null,null,290.0,2],[110.0,120.0,160.0,160.0,192.0,145.0,11]]}],"a":17},{"key":"studio","label":"스튜디오","desc":"기본가격 (20p 앨범·20R 액자 기준)","items":[{"n":"기본가격","d":[[75.2,116.2,139.0,155.0,188.7,139.5,841],[77.0,120.0,144.0,162.2,220.0,146.3,377],[70.0,110.0,132.0,150.0,176.5,133.9,464],[116.1,134.0,152.5,176.5,220.0,162.8,251],[48.4,100.0,139.0,148.8,207.8,129.7,21],[111.8,120.0,141.5,155.0,192.5,142.1,58],[120.0,122.8,140.0,150.2,169.0,140.2,121],[83.0,120.0,130.0,140.0,150.0,126.7,54],[66.0,85.2,150.0,171.2,255.0,146.9,94],[106.8,128.8,140.0,148.8,166.9,139.2,12],[90.0,120.4,131.0,142.2,156.6,128.7,28],[46.2,65.0,88.0,119.5,148.6,93.2,51],[80.0,131.8,154.0,164.0,189.2,147.4,17],[63.0,77.0,100.0,131.2,151.0,108.8,84],[66.0,93.2,116.0,143.0,168.9,122.8,33],[112.5,118.8,130.0,140.0,141.5,128.8,14],[105.0,105.0,112.0,null,null,112.3,3]]}],"a":17},{"key":"dress","label":"드레스","desc":"본식+촬영 / 본식 / 촬영 기본가격","items":[{"n":"(본식+촬영)기본가격","d":[[110.0,128.1,159.5,202.0,230.3,191.6,476],[104.3,132.0,165.0,215.0,255.8,217.7,266],[110.0,125.8,150.0,188.0,218.0,158.6,210],[116.5,140.0,179.0,222.0,327.0,239.6,210],[50.0,72.5,104.5,146.2,195.6,113.7,16],[132.5,150.0,169.5,188.2,214.0,183.1,34],[114.0,129.0,152.5,203.5,228.2,165.4,66],[64.9,98.8,150.0,180.0,189.2,139.5,23],[44.0,55.0,143.0,190.0,199.0,134.4,19],[156.2,182.5,200.0,222.0,228.2,198.6,11],[123.0,124.0,126.0,168.5,null,146.6,9],[84.0,134.0,157.0,167.5,191.2,150.6,17],[87.0,96.8,148.5,203.8,null,151.5,6],[104.5,125.0,144.0,165.0,208.0,150.0,39],[87.2,110.0,120.5,155.8,175.5,128.4,18],[72.0,91.0,127.0,151.5,null,122.4,5],[128.0,128.0,140.0,null,null,139.7,3]]},{"n":"(본식)기본가격","d":[[94.9,113.0,143.0,175.2,217.0,170.6,458],[84.5,110.0,145.0,192.0,233.6,193.9,257],[98.0,114.5,140.0,162.0,198.0,140.9,201],[99.2,121.0,159.5,204.0,272.1,216.3,202],[38.5,51.2,92.5,128.8,161.6,92.6,16],[94.4,150.0,155.0,170.8,180.0,154.6,30],[109.0,116.0,135.0,182.8,214.0,149.5,64],[48.3,93.8,110.0,150.0,171.8,114.4,23],[44.0,55.0,131.0,153.0,185.0,120.1,19],[146.0,150.0,176.0,212.0,214.8,179.2,11],[111.0,112.0,118.0,129.5,null,126.8,8],[60.5,110.2,139.0,151.5,176.9,127.0,16],[79.5,91.1,133.5,146.2,null,122.8,6],[91.0,113.0,130.0,150.0,198.0,135.0,39],[75.7,99.5,112.5,143.8,161.5,118.9,16],[54.0,79.5,112.0,144.0,null,111.8,5],[113.0,113.0,120.0,null,null,126.3,3]]},{"n":"(촬영)기본가격","d":[[90.2,111.5,139.5,175.5,215.0,170.0,441],[77.8,110.0,139.8,191.2,232.6,193.3,246],[97.2,115.0,139.5,162.0,198.8,140.6,195],[99.0,120.0,150.0,204.0,285.0,218.5,191],[38.5,51.2,92.5,125.8,142.0,90.6,16],[93.0,150.0,155.0,170.8,180.0,153.6,30],[109.0,115.0,140.0,190.0,217.0,151.2,59],[27.5,86.2,102.5,139.5,171.8,102.5,23],[42.4,52.2,134.5,157.2,185.9,121.2,18],[140.6,150.0,176.0,212.0,214.8,177.2,11],[111.0,112.0,118.0,129.5,null,127.0,8],[60.5,110.8,132.5,150.2,176.9,125.7,16],[79.5,91.1,133.5,146.2,null,122.8,6],[91.0,113.0,130.0,147.5,198.0,133.5,39],[75.7,99.5,112.5,143.8,161.5,118.9,16],[18.0,61.5,112.0,144.0,null,104.6,5],[113.0,113.0,120.0,null,null,126.3,3]]}],"a":17},{"key":"makeup","label":"메이크업","desc":"원장 / 부원장 / 실장 기본가격","items":[{"n":"(원장)기본가격","d":[[38.5,60.0,82.0,105.0,137.8,85.1,535],[69.0,78.0,93.0,112.5,142.0,99.6,280],[30.0,38.5,61.0,86.0,132.0,69.1,255],[70.0,82.0,99.0,121.0,142.0,103.8,237],[31.5,68.6,74.8,100.6,134.0,81.0,12],[61.0,69.0,79.0,104.2,138.3,88.8,40],[29.1,38.5,44.0,70.0,154.0,64.2,80],[55.0,60.0,72.0,74.0,77.0,69.5,19],[20.0,29.0,33.0,60.0,90.0,44.2,38],[30.9,44.0,46.0,70.0,75.3,53.3,11],[69.0,69.0,75.0,84.0,null,76.2,5],[45.3,73.1,83.5,90.0,135.0,84.6,12],[44.0,44.0,63.2,99.0,null,72.4,6],[43.8,56.0,77.5,104.0,110.3,80.1,48],[21.7,49.5,66.0,97.9,158.5,78.8,20],[37.0,47.0,77.5,84.0,null,69.5,4],[30.0,30.0,44.0,null,null,51.0,3]]},{"n":"(부원장)기본가격","d":[[27.0,55.0,74.0,95.0,121.0,74.3,508],[60.5,69.0,83.0,108.0,121.0,88.0,259],[19.2,30.0,58.0,76.2,132.0,60.1,249],[66.0,76.5,87.8,110.0,121.0,92.0,215],[32.5,54.0,62.5,82.2,121.0,69.5,12],[58.0,65.0,74.0,100.0,132.0,82.6,39],[19.2,19.2,42.0,66.0,132.0,50.8,72],[55.0,60.0,65.0,68.0,69.0,62.2,20],[14.9,25.0,27.5,51.2,70.0,36.8,38],[20.4,42.0,44.0,62.5,70.8,48.2,11],[51.0,57.8,66.0,71.0,null,64.5,6],[43.9,60.0,77.0,85.2,120.9,77.0,12],[37.0,37.0,53.5,89.4,null,62.2,6],[37.4,46.0,73.0,92.0,109.0,72.2,51],[15.0,35.0,56.5,109.3,133.1,68.8,18],[35.0,47.0,73.0,78.0,null,64.6,5],[29.0,29.0,42.0,null,null,48.7,3]]},{"n":"(실장)기본가격","d":[[23.0,44.0,67.2,85.8,110.0,66.4,526],[55.0,61.8,74.0,97.2,110.0,78.3,266],[16.5,30.0,51.5,73.0,109.9,54.3,260],[55.2,69.0,77.0,101.2,110.0,82.1,223],[24.5,50.0,55.5,88.0,107.6,62.1,11],[55.0,55.0,70.0,94.2,110.0,75.5,40],[16.5,16.5,40.0,55.0,110.0,45.0,84],[55.0,55.0,55.0,65.0,66.0,59.1,19],[9.0,18.0,25.0,33.0,55.0,29.7,39],[16.8,40.0,42.0,55.0,66.3,44.2,11],[51.0,57.8,63.0,70.0,null,62.8,6],[32.0,36.0,55.0,60.0,94.4,54.0,13],[35.0,35.0,45.5,72.2,null,52.7,6],[39.8,50.0,73.0,88.0,109.1,71.4,48],[15.0,33.0,49.0,100.1,112.1,60.1,18],[33.0,46.0,73.0,78.0,null,64.2,5],[28.0,28.0,40.0,null,null,47.7,3]]}],"a":17},{"key":"opt_studio","label":"스튜디오 추가금","desc":"스튜디오 선택품목 시세","items":[{"n":"앨범페이지 추가","d":[[3.0,3.0,3.3,4.0,5.0,3.7,600],[3.0,3.0,3.3,3.3,4.4,3.5,275],[3.0,3.0,3.3,4.5,5.0,3.8,325],[3.0,3.2,3.3,3.3,4.0,3.3,220],[2.8,3.0,3.3,4.4,6.4,3.9,55],[3.0,3.0,4.0,4.5,5.0,3.9,238],[3.0,3.0,3.0,4.0,5.0,3.6,87]]},{"n":"드레스 추가","d":[[8.5,11.0,11.0,16.5,22.0,14.4,538],[8.8,11.0,11.0,16.5,25.0,14.9,231],[8.5,10.0,11.0,16.5,22.0,14.1,307],[10.0,11.0,11.0,16.5,25.0,14.7,176],[3.5,10.0,11.0,16.0,33.0,15.5,55],[7.5,9.2,11.0,16.5,22.0,13.6,229],[10.0,11.0,11.0,16.9,28.1,15.5,78]]},{"n":"드레스 외 의상 추가","d":[[10.0,11.0,11.0,16.5,20.0,13.9,407],[11.0,11.0,11.0,16.5,19.2,13.7,206],[5.6,10.0,12.5,19.0,20.0,14.1,201],[11.0,11.0,11.0,16.5,19.2,13.7,170],[10.0,10.2,11.0,16.0,23.2,13.6,36],[6.0,10.0,12.5,19.0,20.0,13.8,154],[5.4,10.0,12.5,18.0,26.6,15.0,47]]},{"n":"수정비용","d":[[2.8,4.5,5.0,7.5,11.0,6.3,107],[4.5,4.5,8.6,10.0,11.0,7.7,44],[2.0,4.5,4.5,5.0,7.5,5.2,63],[4.5,4.5,7.2,10.0,10.0,6.8,24],[4.5,5.0,10.0,11.0,11.0,8.9,20],[3.8,4.5,4.5,5.0,7.5,5.7,46],[0.8,2.0,5.0,5.0,7.7,4.1,17]]},{"n":"액자변경","d":[[15.0,20.0,25.0,30.2,55.0,28.5,421],[15.0,20.0,26.0,43.7,65.7,32.3,156],[15.0,20.0,25.0,27.5,49.5,26.2,265],[15.0,20.0,26.8,47.4,66.0,33.1,130],[10.0,18.8,25.0,37.5,60.5,28.0,26],[15.0,20.0,25.0,25.0,40.0,25.8,207],[15.0,18.0,23.6,28.0,56.0,27.5,58]]},{"n":"촬영시간 추가","d":[[7.5,10.0,11.0,11.0,15.0,11.6,216],[9.8,11.0,11.0,11.0,15.2,11.6,128],[7.5,10.0,11.0,15.0,15.0,11.6,88],[10.0,11.0,11.0,11.0,11.0,11.2,108],[8.0,10.0,11.0,11.0,33.0,13.9,20],[7.5,10.0,11.0,15.0,15.0,12.1,65],[6.0,8.0,11.0,11.0,15.0,10.4,23]]},{"n":"선수정본","d":[[4.0,5.5,5.5,11.0,15.0,9.3,255],[1.5,5.5,5.5,8.5,15.0,8.4,178],[5.0,5.5,10.0,15.0,15.0,11.5,77],[1.5,5.5,5.5,7.9,15.0,8.4,154],[5.5,5.5,5.5,14.0,15.0,8.3,24],[5.0,5.5,11.0,15.0,15.0,11.7,55],[5.2,5.5,9.9,11.0,15.0,10.8,22]]},{"n":"컨펌비","d":[[7.2,8.2,8.2,10.2,19.5,10.4,130],[7.2,8.2,8.2,8.7,11.0,9.6,94],[5.5,8.2,10.0,11.0,33.0,12.5,36],[8.2,8.2,8.2,10.0,11.0,9.8,89],[5.5,5.5,5.5,8.2,null,6.6,5],[6.7,10.0,10.0,12.0,33.0,14.1,26],[5.5,5.5,8.2,11.0,11.0,8.1,10]]},{"n":"담당자 지정","d":[[10.0,15.0,18.5,22.0,30.0,20.4,494],[13.8,16.5,17.5,22.0,32.5,21.3,223],[10.0,15.0,20.0,22.0,30.0,19.7,271],[15.0,16.5,18.5,27.5,32.5,21.9,168],[10.0,13.8,17.5,22.0,28.5,19.5,55],[10.0,15.0,20.0,22.0,30.0,19.3,209],[10.0,10.8,19.2,22.0,32.2,21.0,62]]},{"n":"야외촬영","d":[[8.2,11.0,16.0,20.0,27.5,16.5,498],[8.2,8.2,13.1,16.5,22.0,14.4,196],[10.0,12.5,16.5,22.0,27.5,17.9,302],[8.2,8.2,11.0,16.5,22.0,13.6,156],[11.0,12.0,16.5,21.5,27.5,17.4,40],[10.0,12.5,15.0,20.0,27.5,17.8,237],[10.0,13.0,16.5,22.0,27.5,18.2,65]]},{"n":"야간촬영","d":[[8.2,10.0,16.0,22.0,27.5,16.3,567],[8.2,8.2,16.0,22.0,22.0,14.8,251],[10.0,10.0,16.0,22.0,27.5,17.5,316],[8.2,8.2,13.8,22.0,22.0,14.4,197],[9.1,11.0,16.5,22.0,24.8,16.3,54],[10.0,10.0,15.0,22.0,27.5,17.0,242],[10.0,15.0,20.0,22.0,27.5,19.2,74]]},{"n":"촬영 출장비","d":[[15.0,15.0,20.0,22.0,33.0,21.0,163],[7.5,15.0,20.0,22.0,34.4,20.1,66],[15.0,15.0,20.0,22.0,27.5,21.5,97],[7.5,15.0,20.0,22.0,37.5,20.2,50],[7.5,15.0,18.2,30.2,33.0,20.0,16],[15.0,15.0,20.0,22.0,27.5,21.3,89],[16.5,16.5,20.0,21.5,null,24.6,8]]},{"n":"서브 스냅","d":[[15.0,15.0,16.5,22.0,38.5,21.5,214],[15.0,16.5,16.5,22.0,38.5,19.7,108],[15.0,15.0,17.5,38.5,38.5,23.3,106],[15.0,16.5,16.5,17.5,33.0,19.4,95],[15.0,15.0,16.5,30.2,38.5,22.3,13],[15.0,15.0,17.5,38.5,38.5,24.0,91],[10.0,16.5,20.0,22.0,26.4,19.2,15]]},{"n":"소품 활용","d":[[0.0,0.0,50.0,61.0,61.0,32.2,63],[0.0,0.0,61.0,61.0,61.0,44.3,15],[0.0,0.0,5.0,61.0,61.0,28.4,48],[0.0,0.0,59.0,61.0,61.0,40.2,12],[61.0,61.0,61.0,null,null,61.0,3],[0.0,0.0,49.0,61.0,61.0,31.7,43],[0.0,0.0,0.0,1.0,null,0.4,5]]},{"n":"들러리 촬영","d":[[5.0,5.5,8.2,13.8,16.5,10.0,518],[5.0,8.2,13.8,16.5,16.5,12.6,210],[5.0,5.0,6.5,11.0,12.8,8.2,308],[5.5,11.0,15.0,16.5,16.5,13.7,166],[5.0,5.5,8.2,11.0,13.8,8.5,44],[5.0,5.0,7.0,11.0,15.0,8.4,243],[3.3,5.0,5.5,10.0,11.0,7.5,65]]},{"n":"반려동물 촬영","d":[[5.0,5.0,8.0,13.8,15.0,9.7,347],[5.5,8.2,13.8,13.8,16.5,12.9,144],[5.0,5.0,5.5,10.0,14.5,7.5,203],[5.5,11.0,13.8,13.8,16.5,12.5,111],[5.2,5.5,8.2,11.0,44.0,14.0,33],[3.0,5.0,5.5,8.0,15.0,7.5,158],[5.0,5.0,6.5,10.0,13.8,7.7,45]]},{"n":"원본구매비","d":[[16.5,19.6,30.0,38.5,44.0,30.1,381],[19.2,30.0,38.5,38.5,44.0,34.3,149],[16.5,16.5,30.0,33.0,44.0,27.4,232],[19.2,30.0,38.5,38.5,44.0,35.2,109],[16.5,24.0,33.0,35.0,44.0,31.8,40],[16.5,17.5,30.0,33.0,42.4,27.2,172],[16.5,16.5,26.0,38.5,48.5,28.0,60]]},{"n":"수정본구매비","d":[[12.0,13.8,17.5,25.0,33.0,20.6,331],[11.0,13.8,13.8,19.2,44.0,18.1,137],[16.5,16.5,20.0,30.0,33.0,22.3,194],[12.0,13.8,13.8,19.2,44.0,19.2,103],[11.0,11.0,12.4,19.2,21.0,14.9,34],[16.5,16.5,20.0,30.0,33.0,22.8,138],[13.4,16.5,18.8,26.9,30.9,21.1,56]]},{"n":"모바일 사진 제공","d":[[0.0,5.0,8.2,9.2,12.8,8.1,139],[0.0,8.0,8.2,8.8,11.0,7.6,98],[0.0,5.0,7.5,11.0,28.0,9.2,41],[0.0,8.0,8.2,8.2,11.0,7.8,87],[0.0,0.0,8.0,8.8,9.8,5.7,11],[0.0,2.5,5.0,10.1,30.0,8.2,25],[4.4,5.1,8.2,12.9,23.0,10.8,16]]},{"n":"얼리스타트비","d":[[5.0,5.0,5.0,7.5,8.2,6.1,41],[5.0,5.0,7.5,8.2,8.5,7.2,21],[5.0,5.0,5.0,5.0,5.0,5.0,20],[5.0,5.0,7.5,7.5,null,6.7,9],[5.0,7.5,8.2,8.2,8.5,7.6,12],[5.0,5.0,5.0,5.0,5.0,5.0,16],[5.0,5.0,5.0,5.0,null,5.0,4]]}],"a":7},{"key":"opt_dress","label":"드레스 추가금","desc":"드레스 선택품목 시세","items":[{"n":"헬퍼(촬영)","d":[[15.0,25.0,25.0,25.6,37.8,26.9,318],[25.0,25.0,25.0,30.0,40.0,29.6,220],[13.0,13.5,22.5,25.0,25.0,20.8,98],[25.0,25.0,25.0,32.5,40.0,30.2,191],[20.0,25.0,25.0,25.0,30.0,25.2,29],[13.0,13.5,22.5,25.0,25.0,20.3,73],[13.3,18.8,25.0,25.0,26.0,22.3,25]]},{"n":"헬퍼(본식)","d":[[14.0,22.5,25.0,27.5,40.0,26.4,307],[22.5,25.0,25.0,32.5,40.0,29.4,194],[13.0,15.0,22.5,25.0,28.6,21.3,113],[25.0,25.0,25.0,32.5,40.0,30.3,166],[18.0,20.0,22.5,25.0,27.2,23.9,28],[13.0,14.0,22.0,25.0,30.5,21.2,87],[10.1,16.9,24.5,25.0,27.2,21.6,26]]},{"n":"기본 피팅비","d":[[5.0,5.5,5.5,8.2,10.0,6.6,234],[5.5,5.5,5.5,8.2,10.0,6.9,171],[4.4,5.0,5.5,6.0,10.0,5.8,63],[5.5,5.5,5.5,10.0,10.0,6.9,152],[5.0,5.0,5.5,8.0,10.0,6.4,19],[4.4,4.7,5.5,6.0,10.0,5.8,49],[3.2,5.0,5.5,5.5,10.0,5.7,14]]},{"n":"추가 피팅비","d":[[2.5,5.0,5.5,7.5,10.0,5.9,245],[5.0,5.5,5.5,8.2,10.0,6.6,162],[2.2,2.5,4.0,5.5,10.0,4.6,83],[5.2,5.5,5.5,8.2,10.0,6.6,144],[3.5,5.0,5.5,10.0,10.0,6.5,18],[2.2,2.2,4.0,5.5,10.0,4.5,69],[2.0,2.5,5.5,6.6,10.0,5.3,14]]},{"n":"재가봉비","d":[[5.5,5.5,10.0,11.0,11.0,8.6,145],[5.5,5.5,8.2,11.0,11.0,8.4,120],[4.6,8.0,10.0,11.0,11.0,9.2,25],[5.5,5.5,10.0,11.0,11.0,8.6,105],[5.5,5.5,5.5,10.0,11.0,7.4,15],[5.1,8.0,10.0,11.0,11.0,9.3,17],[3.3,6.6,10.5,11.0,null,9.1,8]]},{"n":"가봉스냅","d":[[31.2,44.0,70.0,90.0,100.0,74.0,83],[26.5,44.0,70.8,99.0,100.0,74.7,72],[36.3,66.0,66.0,88.0,90.0,69.7,11],[25.0,44.0,71.5,99.0,100.0,75.3,69],[49.5,49.5,55.0,null,null,60.7,3],[49.5,66.0,66.0,88.0,null,71.9,7],[33.0,41.2,70.5,86.2,null,66.0,4]]},{"n":"드레스 지정비","d":[[16.9,55.0,88.0,147.0,200.0,105.8,113],[8.2,50.0,82.5,100.0,160.0,78.5,71],[55.0,86.6,142.0,212.5,300.0,151.9,42],[8.2,50.0,82.5,100.0,152.5,78.3,64],[8.2,55.0,66.0,100.0,null,79.8,7],[35.2,100.0,165.0,262.5,300.0,173.0,30],[55.0,61.2,94.0,140.5,165.0,99.1,12]]},{"n":"디자인 추가","d":[[50.0,72.4,104.5,150.0,210.0,142.0,224],[49.5,66.0,99.0,130.0,369.5,144.4,151],[65.0,82.5,130.0,167.2,181.5,137.2,73],[49.5,66.0,99.0,137.5,400.0,152.8,132],[65.0,75.0,75.0,110.0,130.0,86.2,19],[65.0,115.0,150.0,180.8,188.3,146.0,61],[50.5,80.6,82.5,115.4,131.8,92.2,12]]},{"n":"웨딩슈즈 대여","d":[[0.0,0.0,4.4,6.6,9.2,3.5,50],[0.0,0.0,5.5,6.6,6.6,4.2,33],[0.0,0.0,0.0,5.2,9.5,2.3,17],[0.0,0.0,5.5,6.6,6.6,4.1,31],[0.0,0.0,4.8,null,null,4.8,2],[0.0,0.0,0.0,0.0,7.2,1.0,14],[5.5,5.5,9.5,null,null,8.2,3]]},{"n":"2부 드레스","d":[[16.5,28.8,40.0,55.0,80.0,45.9,225],[16.5,30.0,49.5,55.0,77.6,50.0,147],[15.0,20.0,33.0,44.0,80.0,38.1,78],[16.5,38.5,49.5,65.0,80.5,53.0,127],[16.5,16.5,20.0,40.0,60.0,30.8,20],[15.0,20.0,33.0,44.0,80.0,36.3,62],[18.9,20.5,39.2,75.4,88.0,45.2,16]]},{"n":"퍼스트웨어","d":[[33.0,50.0,100.0,126.5,300.0,111.8,159],[33.0,50.0,110.0,126.5,300.0,113.7,120],[38.5,38.5,55.0,200.0,200.0,106.0,39],[33.0,52.5,110.0,126.5,300.0,118.0,111],[22.0,41.5,50.0,80.0,null,60.2,9],[36.4,38.5,55.0,182.5,200.0,101.1,33],[50.0,50.0,138.5,205.0,null,132.8,6]]},{"n":"야외 예식","d":[[3.0,5.0,15.0,22.0,30.5,14.8,71],[5.0,11.0,18.0,30.5,30.5,19.2,35],[3.0,3.0,15.0,15.0,18.6,10.4,36],[5.0,11.0,16.5,30.4,30.5,18.6,32],[22.0,22.0,25.0,null,null,25.8,3],[3.0,3.0,15.0,15.0,19.4,10.3,32],[5.0,6.5,13.0,15.0,null,11.5,4]]},{"n":"턱시도 대여","d":[[9.9,15.0,21.2,26.2,30.0,20.1,38],[10.1,15.0,22.5,26.2,30.0,20.8,30],[0.0,12.0,15.0,27.5,null,17.4,8],[9.7,15.0,24.8,30.0,30.0,21.1,27],[15.0,15.0,15.0,null,null,17.5,3],[0.0,3.8,17.5,27.5,null,16.2,4],[11.0,12.0,15.0,28.5,null,18.5,4]]},{"n":"액세서리 대여","d":[[0.0,0.0,22.5,49.5,49.5,21.7,23],[0.0,5.6,23.8,25.0,null,18.1,4],[0.0,0.0,20.0,49.5,49.5,22.4,19],[0.0,0.0,0.0,null,null,0.0,1],[22.5,22.5,25.0,null,null,24.2,3],[0.0,0.0,16.2,49.5,49.5,22.5,18],[20.0,20.0,20.0,null,null,20.0,1]]}],"a":7},{"key":"opt_makeup","label":"메이크업 추가금","desc":"메이크업 선택품목 시세","items":[{"n":"담당자 지정","d":[[5.5,5.5,5.5,11.0,19.2,9.0,224],[5.5,5.5,5.5,10.0,16.8,8.3,178],[4.4,5.5,10.0,15.0,22.0,12.0,46],[5.5,5.5,5.5,8.2,16.5,8.2,170],[5.5,6.2,10.0,10.8,null,10.3,8],[3.7,8.2,11.0,22.0,28.0,15.3,23],[4.4,5.5,8.2,11.0,15.0,8.6,23]]},{"n":"촬영 출장비","d":[[5.0,11.2,20.0,22.0,41.0,20.4,61],[4.8,11.2,15.0,22.0,45.9,20.8,38],[4.0,15.0,20.0,22.0,25.0,19.8,23],[4.5,11.2,15.0,21.5,51.5,20.8,36],[20.0,20.0,21.0,null,null,21.0,2],[3.3,20.0,22.0,22.0,25.0,21.1,19],[5.0,7.5,15.0,18.8,null,13.8,4]]},{"n":"휴무일 진행비","d":[[4.0,10.0,15.0,16.5,22.0,12.8,17],[10.0,11.0,15.0,16.5,22.0,15.0,12],[0.0,2.5,5.0,13.2,null,7.3,5],[11.0,11.0,16.5,22.0,null,16.5,7],[10.0,10.0,15.0,15.0,null,13.0,5],[0.0,0.0,8.2,null,null,8.2,2],[5.0,5.0,5.0,null,null,6.7,3]]},{"n":"신랑 메이크업","d":[[0.0,2.6,5.0,5.5,11.0,4.7,45],[0.0,3.1,5.0,10.8,12.3,6.0,20],[0.0,1.4,3.0,5.0,6.5,3.6,25],[0.0,3.7,5.0,11.0,12.5,6.0,17],[0.0,0.0,7.7,null,null,5.9,3],[0.0,3.0,3.0,5.0,5.0,3.8,19],[0.0,0.0,2.5,6.1,null,3.1,6]]},{"n":"신랑헤어","d":[[3.0,3.0,5.0,7.7,11.0,5.8,49],[4.0,5.0,5.5,9.5,11.8,7.0,24],[2.5,3.0,3.0,7.7,7.7,4.6,25],[3.4,5.0,5.0,9.3,12.2,6.8,21],[7.7,7.7,8.0,null,null,8.6,3],[2.1,3.0,3.0,4.5,7.7,4.1,20],[4.0,4.5,7.7,7.7,null,6.4,5]]},{"n":"신부 커트","d":[[5.0,6.0,7.0,8.2,8.2,6.7,64],[5.0,6.0,6.6,8.1,8.2,6.8,46],[0.0,6.0,7.7,8.2,8.2,6.5,18],[5.0,6.0,6.6,7.9,8.2,6.7,44],[7.7,7.7,8.0,null,null,8.0,2],[1.0,6.0,7.7,8.2,8.2,6.5,11],[0.0,6.5,7.7,8.2,null,6.6,7]]},{"n":"가발","d":[[4.9,5.5,10.0,16.5,23.1,11.4,118],[5.0,5.5,8.2,16.5,23.1,12.0,87],[3.0,5.5,10.0,11.0,16.5,9.6,31],[5.0,5.5,8.2,23.1,23.1,12.3,79],[3.0,7.7,9.4,10.8,null,8.7,8],[3.0,4.0,10.0,11.0,25.0,10.3,19],[1.6,7.3,10.0,10.8,11.0,8.5,12]]},{"n":"흑채","d":[[2.2,2.5,3.3,10.4,10.4,5.5,52],[2.2,2.8,3.3,10.4,10.4,5.7,47],[0.0,0.0,2.2,6.4,null,3.0,5],[2.2,2.7,3.3,10.4,10.4,6.0,42],[2.0,2.5,4.0,4.5,null,3.6,5],[0.0,0.0,3.3,null,null,4.3,3],[0.0,0.0,1.1,null,null,1.1,2]]},{"n":"헤어변형","d":[[11.0,30.0,35.0,44.0,44.5,33.6,117],[15.4,33.0,37.5,44.0,44.5,36.5,87],[6.0,11.0,16.5,44.0,44.0,25.4,30],[20.0,33.0,38.5,44.5,44.5,37.1,81],[10.0,10.8,33.0,39.9,null,28.2,6],[6.0,16.5,16.5,37.6,44.0,23.9,20],[5.5,10.8,33.0,44.0,49.4,28.5,10]]},{"n":"헤어피스 구매","d":[[10.5,14.8,16.5,22.0,22.0,17.1,256],[11.0,14.9,16.5,22.0,22.0,17.5,212],[10.0,10.0,16.0,18.4,22.0,15.1,44],[11.0,15.0,16.5,22.0,22.2,17.7,204],[8.8,10.2,14.9,17.1,null,14.4,8],[10.0,10.0,16.0,17.8,22.0,14.9,22],[10.0,10.4,16.0,19.2,22.0,15.3,22]]},{"n":"헤어피스 보증금","d":[[5.0,5.0,10.0,10.2,11.0,8.9,134],[5.0,5.0,10.0,11.0,11.0,8.9,103],[5.0,7.0,10.0,10.0,12.2,9.0,31],[5.0,5.0,10.0,11.0,11.2,8.9,98],[3.9,4.4,10.0,10.5,null,8.0,5],[5.2,7.6,10.0,11.0,17.0,9.7,20],[4.1,5.0,7.0,10.0,10.8,7.6,11]]},{"n":"헤어피스 시술","d":[[6.5,10.2,11.0,15.0,17.5,12.2,72],[9.1,10.0,11.0,15.0,17.2,12.1,60],[1.6,11.0,11.0,17.2,19.6,12.3,12],[9.7,10.2,11.0,15.0,17.5,12.3,56],[5.5,6.6,10.5,14.0,null,10.4,4],[0.0,11.0,13.0,17.2,null,12.4,8],[5.5,6.9,11.0,18.1,null,12.0,4]]},{"n":"남성혼주 헤어&메이크업","d":[[5.5,6.0,8.2,9.9,13.1,8.9,274],[5.5,6.6,8.8,9.9,11.0,8.6,185],[3.0,5.0,6.2,10.8,22.0,9.7,89],[5.5,6.6,8.8,9.9,11.0,8.7,172],[5.2,5.5,5.5,8.1,11.9,7.0,13],[3.0,5.0,6.0,10.5,22.0,9.2,67],[5.2,6.0,7.8,11.2,33.0,11.2,22]]},{"n":"여성혼주 헤어&메이크업","d":[[15.0,21.2,26.4,33.0,35.2,25.9,277],[20.9,22.0,29.7,33.0,35.2,28.2,187],[10.0,12.5,20.4,28.4,36.3,21.0,90],[21.8,24.2,29.7,33.0,35.2,28.7,174],[16.5,16.5,20.0,26.9,35.0,22.1,13],[10.0,12.5,16.5,26.4,36.3,19.7,67],[11.1,22.0,25.0,33.0,36.3,25.0,23]]},{"n":"레이트 스타트비","d":[[5.0,6.7,8.2,8.9,13.8,8.2,38],[5.0,5.9,8.2,10.3,13.8,8.3,28],[3.0,6.1,8.2,8.9,13.5,7.9,10],[5.0,5.9,8.2,10.3,13.8,8.3,28],[null,null,null,null,null,null,0],[3.0,3.0,8.2,8.2,null,7.4,7],[8.2,8.2,8.2,null,null,9.2,3]]},{"n":"얼리스타트비","d":[[4.6,6.0,13.6,16.5,18.2,11.5,222],[6.0,11.0,13.8,16.5,18.3,13.0,163],[3.0,4.0,5.0,11.0,14.7,7.5,59],[6.2,11.0,13.8,16.5,18.3,13.5,145],[5.0,6.0,8.1,11.7,14.0,9.0,18],[3.0,4.0,5.0,6.3,14.7,6.5,47],[4.5,7.8,11.0,14.4,16.5,11.2,12]]}],"a":7}]},"disc":{"studio":[{"n":"로라스튜디오","base":"139만원","sub":[],"opts":[["담당자지정","11만원"],["야간 옥상씬(전구)","165,000원"],["촬영 의상 1벌 추가","11만원~33만원"],["야외 로드씬","165,000원"],["앨범 1페이지 추가","33,000원"]],"id":"2147"},{"n":"피아스튜디오","base":"179만원","sub":[],"opts":[["담당자지정","22만원~33만원"],["선수정본","5컷 11만원"],["포토 테이블용 아크릴액자","5개 275,000원 (촬영 당일 결제시 : 22만원)"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2191"},{"n":"어반스튜디오","base":"144만원","sub":[],"opts":[["담당자지정","실장 : 11만원"],["야간씬","22만원"],["선수정본","1장당 33,000원"],["담당자지정","이사 : 33만원"],["한옥씬 드레스 + 한복 2회촬영시","11만원"],["촬영 의상 1벌 추가","11만원~33만원"],["담당자지정","대표 : 300만원"],["앨범 1페이지 추가","33,000원"]],"id":"2199"},{"n":"메리미-용마","base":"154만원","sub":[],"opts":[["담당자지정","30만원"],["야간씬","11만원(오후타임 필수)"],["개인 드레스 촬영","1벌 11만원"],["앨범 1페이지 추가","33,000원"]],"id":null},{"n":"스투디오사이","base":"1,845,000원","sub":[],"opts":[["담당자지정","대표 : 55만원"],["오전 야외 공원씬 (아시아공원)","22만원"],["촬영 의상 1벌 추가","11만원"],["담당자지정","실장 : 22만원"],["오후 야외 야간씬 (봉은교)","22만원"],["앨범 1페이지 추가","33,000원"]],"id":"381"},{"n":"루미에스튜디오","base":"144만원","sub":[],"opts":[["담당자지정","대표 : 40만원"],["야간씬","165,000원"],["촬영 의상 1벌 추가","11만원"],["담당자지정","이사 : 30만원"],["앨범 1페이지 추가","33,000원"],["담당자지정","실장 : 20만원"]],"id":"132"},{"n":"온뜰에피움","base":"124만원","sub":[],"opts":[["담당자지정","22만원"],["로드씬","11만원"],["선수정본","7컷 77,000원"],["한옥씬 드레스 + 한복 모두 촬영","22만원"],["촬영 의상 1벌 추가","11만원"],["한옥 야간씬","22만원"],["앨범 1페이지 추가","33,000원"]],"id":"134"},{"n":"루미에르레브","base":"159만원","sub":[],"opts":[["담당자지정","대표 / 이사 : 33만원"],["앨범 1페이지 추가","33,000원"],["담당자지정","실장 : 22만원"],["담당자지정","팀장 : 11만원"]],"id":"2183"},{"n":"메이스튜디오","base":"134만원","sub":[],"opts":[["담당자지정","22만원"],["야간씬","22만원 (오후타임 필수)"],["촬영 의상 1벌 추가","10만원~30만원"],["로드씬&도산공원씬","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2166"},{"n":"메리드하우스","base":"149만원","sub":[],"opts":[["담당자지정","대표 : 44만원"],["로드씬","11만원"],["촬영 의상 1벌 추가","11만원"],["전구씬","22만원 (오후타임만 선택가능)"],["앨범 1페이지 추가","33,000원"],["야간로드씬","22만원 (오후타임만 선택가능)"]],"id":"2134"},{"n":"원규스튜디오","base":"154만원","sub":[],"opts":[["담당자지정","팀장 : 10만원"],["한복대여한옥씬","22만원"],["선수정본","5컷 55,000원"],["담당자지정","실장,수석팀장 : 20만원"],["야간 로드씬","22만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2093"},{"n":"아우어스튜디오","base":"149만원","sub":[],"opts":[["담당자지정","대표 : 33만원"],["주간 로드씬","11만원"],["촬영 의상 1벌 추가","11만원"],["담당자지정","이사 : 22만원"],["야간로드씬","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2197"},{"n":"바시움스튜디오","base":"159만원","sub":[],"opts":[["담당자지정","대표 : 33만원"],["야외 촬영 별도 (서울지역한정) -스튜디오 사전 문의","22만원"],["앨범 1페이지 추가","33,000원"],["담당자지정","실장 : 22만원"],["담당자지정","팀장 : 11만원"]],"id":"1008"},{"n":"더청담스튜디오","base":"154만원","sub":[],"opts":[["담당자지정","20만원"],["야간씬","11만원(오후타임 필수)"],["앨범 1페이지 추가","33,000원"]],"id":"108"},{"n":"이포토에세이","base":"154만원","sub":[],"opts":[["담당자지정","22만원"],["야간씬","22만원 (4~6월/9월~10월 오후타임 필수)"],["촬영 의상 1벌 추가","11만원~33만원"],["앨범 1페이지 추가","33,000원"]],"id":"1218"},{"n":"지니어스스튜디오","base":"144만원","sub":[],"opts":[["담당자지정","20만원"],["야간씬","15만원 (오후타임 필수)"],["촬영 의상 1벌 추가","10만원"],["개인 의상 1벌 추가","5만원"],["앨범 1페이지 추가","33,000원"]],"id":"2195"},{"n":"봉스튜디오","base":"154만원","sub":[],"opts":[["담당자지정","대표 : 70만원"],["야간씬","22만원"],["촬영 의상 1벌 추가","10만원~20만원"],["담당자지정","실장 : 50만원"],["앨범 1페이지 추가","33,000원"]],"id":"140"},{"n":"세미앙","base":"189만원","sub":[],"opts":[["담당자지정","22만원~33만원"],["야간씬","22만원"],["촬영 의상 1벌 추가","11만원"],["앨범1 페이지추가","33,0000원"]],"id":"163"},{"n":"어뮤즈하우스","base":"161만원","sub":[],"opts":[["담당자지정","작가 : 10만원"],["로드씬","11만원"],["선수정본","10장 11만원"],["담당자지정","이사 : 20만원"],["촬영 의상 1벌 추가","11만원"],["담당자지정","대표 : 30만원"],["앨범 1페이지 추가","33,000원"]],"id":"2204"},{"n":"구호","base":"139만원","sub":[],"opts":[["담당자지정","20만원"],["로드씬","11만원"],["선수정본","5장 11만원 / 8장 15만원"],["야간 전구씬","11만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"151"},{"n":"미모아스튜디오","base":"149만원","sub":[],"opts":[["담당자지정","실장 : 11만원"],["야외 공원씬","11만원"],["촬영 의상 1벌 추가","11만원"],["담당자지정","대표 : 55만원"],["야간씬","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2196"},{"n":"테레지아스튜디오","base":"154만원","sub":[],"opts":[["담당자지정","22만원"],["로드씬","22만원"],["선수정본","5장 55,000원"],["야간씬","165,000원"],["촬영 의상 1벌 추가","10만원~50만원"],["앨범 1페이지 추가","33,000원"]],"id":"128"},{"n":"실버문스튜디오","base":"139만원","sub":[],"opts":[["야간씬","22만원 (오후타임 필수)"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"1089"},{"n":"라망스튜디오","base":"139만원","sub":[],"opts":[["담당자지정","20만원~50 만원"],["로드씬","주말 촬영 시 11만원"],["앨범 1페이지 추가","33,000원"],["루프탑","주말 촬영 시 11만원"]],"id":null},{"n":"셀럽비비","base":"139만원","sub":[],"opts":[["담당자지정","대표 : 55만원"],["노을씬","11만원 (오후타임 필수)"],["선수정본","5컷 55,000원"],["담당자지정","이사 : 33만원"],["버스정류장씬","11만원"],["촬영 의상 1벌 추가","11만원~22만원"],["담당자지정","작가 : 22만원"],["야외자전거씬","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2245"},{"n":"원세컨드","base":"125만원 [세미2시간]","sub":[],"opts":[["담당자지정","대표 : 30만원"],["옥상씬","11만원 (10:00~15:00 타임만 가능)"],["선수정본","셀렉컷 55,000원"],["담당자지정","실장 : 10만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":null},{"n":"로마스튜디오","base":"304만원","sub":[],"opts":[["야외촬영","33만원 (1시간/1스팟)"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":null},{"n":"모노그램 스튜디오","base":"139만원","sub":[],"opts":[["로드씬","11만원"],["선수정본","11,000원"],["야간 전구씬","11만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2252"},{"n":"플로우 스튜디오","base":"149만원","sub":[],"opts":[["담당자지정","이사 : 33만원"],["세트C 야외촬영","11만원"],["선수정본","1컷당 11,000원"],["담당자지정","실장 : 11만원"],["개별 드레스 지참","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2229"},{"n":"뮤아스튜디오","base":"134만원","sub":[],"opts":[["담당자지정","22만원"],["야외 서울숲 or 로드씬 (택1)","15만원"],["촬영 의상 1벌 추가","11만원"],["야경씬","20만원"],["앨범 1페이지 추가","33,000원"]],"id":null},{"n":"더델라스튜디오","base":"134만원","sub":[],"opts":[["야간+로드씬","15만원 (주말 오후타임 필수)"],["앨범 1페이지 추가","33,000원"],["로드씬","10만원"]],"id":null},{"n":"비마이스튜디오","base":"154만원","sub":[],"opts":[["담당자지정","대표 : 33만원"],["야간씬","22만원"],["선수정본","5장 11만원"],["담당자지정","작가 : 11만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33.000원"]],"id":"2249"},{"n":"스튜디오휴일","base":"159만원","sub":[],"opts":[["야간씬&노을","22만원 (오후타임 필수)"],["선수정본","1장당 2만원 (10장까지만 가능)"],["촬영 의상 1벌 추가","15만원"],["앨범 1페이지 추가","33,000원"]],"id":"2254"},{"n":"로렌하우스","base":"139만원","sub":[],"opts":[["로드씬","22만원 (오전타임만 촬영 가능)"],["선수정본","5장 35,000원"],["야간씬","22만원"],["촬영 의상 1벌 추가","유색드레스 1벌 11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2255"},{"n":"탱자스튜디오","base":"164만원","sub":[],"opts":[["야간씬","각 동 22만원 (A,B,C 야간씬중 택1)"],["선수정본","1컷16,500원"],["촬영 의상 1벌 추가","22만원"],["앨범 1페이지 추가","33,000원"]],"id":"2263"},{"n":"버드투블룸","base":"154만원","sub":[],"opts":[["담당자지정","실장 : 22만원"],["로드씬","22만원"],["선수정본","10장 88,000원"],["담당자지정","팀장 : 11만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2260"},{"n":"식스플로어","base":"139만원","sub":[],"opts":[["담당자지정","11만원"],["로드씬","11만원"],["선수정본","1장당 11,000원"],["야간씬","22만원"],["앨범 1페이지 추가","33,000원"]],"id":"2095"},{"n":"그림비스튜디오","base":"147만원","sub":[],"opts":[["야간씬","11만원 (오후타임 필수)"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2262"},{"n":"로이스튜디오","base":"150만원","sub":[],"opts":[["야간씬","11만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"106"},{"n":"보다연희재","base":"150만원","sub":[],"opts":[["촬영 의상 1벌 추가","165,000원"],["앨범 1페이지 추가","33,000원"]],"id":"367"},{"n":"이건사진스튜디오","base":"137만원","sub":[],"opts":[["담당자지정","대표 : 20만원"],["야간씬","11만원"],["촬영 의상 1벌 추가","11만원"],["야외공원+로드씬","165,000원"],["앨범 1페이지 추가","33,000원"]],"id":null},{"n":"세인트무드","base":"150만원","sub":[],"opts":[["담당자지정","20만원~50만원"],["루프탑씬","11만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2267"},{"n":"미루스튜디오","base":"189만원","sub":[],"opts":[["주/야간 로드씬","22만원"],["선수정본","5장 6만원 / 10장 11만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":null},{"n":"ST정우","base":"124만원","sub":[],"opts":[["담당자지정","10만원"],["야간 로드씬","22만원"],["선수정본","5장 55,000원"],["촬영 의상 1벌 추가","캐주얼 5만원"],["앨범 1페이지 추가","33,000원"]],"id":null},{"n":"라뮤즈스튜디오","base":"150만원","sub":[],"opts":[["야간씬","11만원"],["개인 드레스 지참 시","11만원"],["야외 물의정원","33만원 (사전 예약 필수)"],["앨범 1페이지 추가","33,000원"]],"id":"2273"},{"n":"부겐빌리아","base":"172만원","sub":[],"opts":[["담당자지정","실장 : 11만원"],["야간씬","22만원"],["선수정본","5컷 11장"],["담당자지정","대표 : 33만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2276"},{"n":"메종드힐","base":"204만원","sub":[],"opts":[["담당자지정","대표 : 88만원"],["로드씬","165,000원"],["선수정본","1컷당 15,000원"],["담당자지정","작가 : 22만원"],["촬영 의상 1벌 추가","11만원"],["앨범 1페이지 추가","33,000원"]],"id":"2278"},{"n":"에밀리스튜디오","base":"149만원","sub":[],"opts":[["담당자지정","작가 : 11만원"],["로드씬","11만원"],["촬영 의상 1벌 추가","11만원"],["담당자지정","대표 : 33만원"],["앨범 1페이지 추가","33,000원"]],"id":"2283"},{"n":"테오그라피","base":"150만원","sub":[],"opts":[["담당자지정","대표 55만원"],["옥상씬","11만원 (오전타임 선택)"],["촬영 의상 1벌 추가","11만원"],["야간씬","11만원 (오후타임 필수)"],["앨범 1페이지 추가","33,000원"],["로드씬","22만원"]],"id":"2198"},{"n":"뷰시엘스튜디오","base":"154만원","sub":[],"opts":[["신호등씬","11만원"],["선수정본","1장당 11,000원"],["(오후타임)옥상 + 공원씬모두 촬영","11만원"],["촬영 의상 1벌 추가","22만원"],["앨범 1페이지 추가","33,000원"]],"id":"2295"},{"n":"섬스튜디오","base":"134만원","sub":[],"opts":[["담당자지정","15만원"],["야간씬","22만원 (오후타임 필수)"],["선수정본","7컷 4만원"],["촬영의상 1벌 추가","11만원~33만원"],["앨범 1페이지 추가","33,000원"]],"id":null}],"dress":[{"n":"브라이드로체","base":"140만원","sub":[["본식 1회","129만원"],["헬퍼","25만원"]],"opts":[["시그니처","50만원"],["익스클로시브","100~150만원"],["블랙라벨","180~250만원"]],"id":"2220"},{"n":"아이테오","base":"206만원","sub":[["본식 1회","184만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","100만원"],["스페셜라인","200만원~300만원"]],"id":"2190"},{"n":"르블랑","base":"185만원","sub":[["본식 1회","175만원"],["헬퍼","25만원"]],"opts":[["프리미엄","50만원~100만원"]],"id":null},{"n":"스띨레디허","base":"125만원","sub":[["본식 1회","105만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","30만원~70만원"],["시그니처","70만원~150만원"]],"id":"2180"},{"n":"보니타베일리","base":"150만원","sub":[["본식 1회","130만원"],["헬퍼","25만원"]],"opts":[["프리미엄","55만원~110만원"],["꾸띄르","110만원~220만원"]],"id":"2177"},{"n":"조슈아벨","base":"140만원","sub":[["본식 1회","130만원"],["헬퍼","25만원"]],"opts":[["골드라벨","80만원~100만원"]],"id":null},{"n":"모니카블랑쉬","base":"150만원","sub":[["본식 1회","140만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","50만원~100만원"],["스페셜","200만원~400만원"]],"id":"77"},{"n":"마틴드세븐","base":"130만원","sub":[["본식 1회","120만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","80만원"],["시그니처","88만원~132만원"],["클로이","132만원~176만원"]],"id":"275"},{"n":"브라이드영","base":"105만원","sub":[["본식 1회","95만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","30만원~60만원"],["시그니처라벨","60만원~100만원"]],"id":"237"},{"n":"벨에포크","base":"175만원","sub":[["본식 1회","165만원"],["헬퍼","25만원"]],"opts":[["시그니처","88만원"],["스페셜라인","110만원~220만원"]],"id":"81"},{"n":"리디아브라이드","base":"118만원","sub":[["본식 1회","107만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","55만원~88만원"],["프리미엄","88만원~132만원"]],"id":"723"},{"n":"도화브라이드","base":"165만원","sub":[["본식 1회","155만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","55만원~110만원"],["하이엔드","110만원~165만원"]],"id":"840"},{"n":"메이제인바이김영주","base":"150만원","sub":[["본식 1회","140만원"],["헬퍼","25만원"]],"opts":[["블랙라벨/시그니처","30만원~100만원"]],"id":"862"},{"n":"폴라리스","base":"110만원","sub":[["본식 1회","100만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","88만원"],["시그니처","165만원"],["하이엔드","최대 220만원"]],"id":null},{"n":"브라이드벨라","base":"75만원","sub":[["본식 1회","65만원"],["헬퍼","25만원"]],"opts":[["시그니처","60만원~80만원"]],"id":"578"},{"n":"브라이덜수지","base":"107만원","sub":[["본식 1회","96만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","33만원~55만원"],["프리미엄","66만원~110만원"]],"id":"36"},{"n":"제이미브라이드","base":"205만원","sub":[["본식 1회","180만원"],["헬퍼","25만원"]],"opts":[],"id":"281"},{"n":"에스메랄다스포사","base":"245만원","sub":[["본식 1회","215만원"],["헬퍼","25만원"]],"opts":[],"id":null},{"n":"더케네스블랑","base":"120만원","sub":[["본식 1회","110만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","55만원"],["프리미엄","110만원"],["플러스라인","22만원"]],"id":"705"},{"n":"니콜스포사","base":"129만원","sub":[["본식 1회","118만원"],["헬퍼","25만원"]],"opts":[["블랙라벨/프리미엄","66만원~88만원"]],"id":"2158"},{"n":"안나스포사","base":"110만원","sub":[["본식 1회","100만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","30만원~50만원"],["골드라벨","60만원~120만원"]],"id":"33"},{"n":"카이라브라이덜","base":"140만원","sub":[["본식 1회","120만원"],["헬퍼","25만원"]],"opts":[["블랙라벨/시그니처","55만원~121만원"]],"id":null},{"n":"케이트린","base":"115만원","sub":[["본식 1회","105만원"],["헬퍼","25만원"]],"opts":[],"id":"2175"},{"n":"위드브라이드","base":"115만원","sub":[["본식 1회","105만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","30만원~50만원"],["프리미엄","60만원~150만원"]],"id":"2192"},{"n":"플로렌스","base":"150만원","sub":[["본식 1회","140만원"],["헬퍼","25만원"]],"opts":[],"id":"278"},{"n":"셀린아뜰리에","base":"129만원","sub":[["본식 1회","118만원"],["헬퍼","25만원"]],"opts":[],"id":"760"},{"n":"세인트헬레나","base":"135만원","sub":[["본식 1회","120만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","50만원"],["시그니처","80만원"]],"id":"928"},{"n":"제니벨르","base":"90만원","sub":[["본식 1회","80만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","50만원"],["프리미엄","70만원"]],"id":"34"},{"n":"니니슈아","base":"129만원","sub":[["본식 1회","118만원"],["헬퍼","25만원"]],"opts":[["뉴컬렉션","110만원"]],"id":"2129"},{"n":"디아시","base":"125만원","sub":[["본식 1회","115만원"],["헬퍼","25만원"]],"opts":[],"id":null},{"n":"하우스오브에이미","base":"200만원","sub":[["본식 1회","180만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","55만원"],["시그니처","110만원"]],"id":"65"},{"n":"로자스포사","base":"122만원","sub":[["본식 1회","100만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","66만원"],["아뜰리에프리미엄","110만원"]],"id":"89"},{"n":"발레리아스포사","base":"155만원","sub":[["본식 1회","145만원"],["헬퍼","25만원"]],"opts":[["시그니처","88만원"],["럭스","120만원"]],"id":"272"},{"n":"아르비체","base":"96만원","sub":[["본식 1회","85만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","66만원~125만원"],["시그니처라벨","132만원~188만원"]],"id":null},{"n":"장다인웨딩","base":"85만원","sub":[["본식 1회","75만원"],["헬퍼","25만원"]],"opts":[],"id":"1201"},{"n":"알렉산드라","base":"150만원","sub":[["본식 1회","140만원"],["헬퍼","25만원"]],"opts":[["프리미엄","55만원~88만원"]],"id":"221"},{"n":"르네아뜰리에","base":"118만원","sub":[["본식 1회","107만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","22만원~55만원"],["골드라벨","66만원~150만원"]],"id":"274"},{"n":"아뜨레블랑","base":"83만원","sub":[["본식 1회","73만원"],["헬퍼","25만원"]],"opts":[["프리미엄","33만원"]],"id":"2126"},{"n":"리안마리","base":"118만원","sub":[["본식 1회","107만원"],["헬퍼","25만원"]],"opts":[],"id":"37"},{"n":"마리에드오늘","base":"115만원","sub":[["본식 1회","105만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","50만원"],["프리미엄","77만원"]],"id":"54"},{"n":"디유드라포엠","base":"175만원","sub":[["본식 1회","150만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","110만원"],["프리미엄","220만원"]],"id":"76"},{"n":"펠리스노비아","base":"110만원","sub":[["본식 1회","100만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","33만원"],["시그니처","55만원"],["노블레스","77만원"]],"id":"58"},{"n":"블랑코노비아","base":"110만원","sub":[["본식 1회","100만원"],["헬퍼","25만원"]],"opts":[["베이직","66만원"],["블랙라벨","110만원"],["에르모사","154만원"]],"id":"2274"},{"n":"쥬빌리브라이드","base":"175만원","sub":[["본식 1회","165만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","176만원"],["시그니처","220만원"]],"id":"27"},{"n":"브라이드메이","base":"70만원","sub":[["본식 1회","60만원"],["헬퍼","25만원"]],"opts":[["시그니처","60만원~140만원"]],"id":"42"},{"n":"제이스포사","base":"129만원","sub":[["본식 1회","118만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","50만원~100만원"],["시그니처","100만원~200만원"]],"id":"543"},{"n":"비비드블랑","base":"140만원","sub":[["본식 1회","120만원"],["헬퍼","25만원"]],"opts":[["스페셜","88만원~200만원"]],"id":"277"},{"n":"디케웨딩","base":"125만원","sub":[["본식 1회","115만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","66만원"],["프리미엄","88만원"],["시그니처","110만원"]],"id":"2211"},{"n":"브라이드K","base":"105만원","sub":[["본식 1회","90만원"],["헬퍼","25만원"]],"opts":[],"id":"882"},{"n":"줄리엣발코니","base":"90만원","sub":[["본식 1회","80만원"],["헬퍼","25만원"]],"opts":[["골드라벨","최대 70만원"]],"id":"273"},{"n":"렌느브라이덜","base":"110만원","sub":[["본식 1회","100만원"],["헬퍼","25만원"]],"opts":[],"id":"2207"},{"n":"이네스이든","base":"145만원","sub":[["본식 1회","135만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","80만원~120만원"],["프리미엄","150만원~200만원"]],"id":null},{"n":"크리드제이","base":"140만원","sub":[["본식 1회","130만원"],["헬퍼","25만원"]],"opts":[["하이엔드","110만원~220만원"]],"id":"2206"},{"n":"우아르웨딩","base":"120만원","sub":[["본식 1회","110만원"],["헬퍼","25만원"]],"opts":[["시그니처","110만원"],["블랙라벨","154만원"]],"id":"2231"},{"n":"더에이미","base":"180만원","sub":[["본식 1회","160만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","55만원"]],"id":"2251"},{"n":"에델린","base":"96만원","sub":[["본식 1회","85만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","40만원"],["시그니처","70만원"]],"id":null},{"n":"메라키웨딩","base":"129만원","sub":[["본식 1회","118만원"],["헬퍼","25만원"]],"opts":[["프리미엄","55만원~88만원"],["시그니처","99만원~143만원"]],"id":"2259"},{"n":"셀레네웨딩","base":"105만원","sub":[["본식 1회","95만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","33만원~55만원"],["프리미엄","55만원~110만원"]],"id":"2266"},{"n":"메종클로이","base":"140만원","sub":[["본식 1회","130만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","44만원~55만원"],["시그니처","77만원~110만원"]],"id":"2270"},{"n":"로브마지오","base":"110만원","sub":[["본식 1회","100만원"],["헬퍼","25만원"]],"opts":[["프리미엄","55만원"]],"id":"2279"},{"n":"루비나엘웨딩","base":"96만원","sub":[["본식 1회","85만원"],["헬퍼","25만원"]],"opts":[["프리미엄/골드라벨","30만원~80만원"]],"id":"2280"},{"n":"마틴드마리에","base":"130만원","sub":[["본식 1회","120만원"],["헬퍼","25만원"]],"opts":[["블랙라벨","44만원~66만원"]],"id":"2286"}],"makeup":[{"n":"겐그레아","base":"93만원","sub":[["본식 1회","83만원"],["여혼주","25만원"],["남혼주","77,000원"],["담당자지정","55,000원"],["헤어피스","10만원"]],"opts":[["얼리스타트 4시30분","165,000원"],["얼리스타트 5시/5시30분","11만원"]],"id":"2212"},{"n":"고센뷰티","base":"90만원","sub":[["본식 1회","70만원"],["여혼주","22만원"],["남혼주","99,000원"],["담당자지정","55,000원"],["헤어피스","165,000원"]],"opts":[["얼리스타트 5시 이전","22만원"],["얼리스타트 5시~6시 이전","11만원"]],"id":"2193"},{"n":"헤움","base":"90만원","sub":[["본식 1회","80만원"],["여혼주","20만원"],["남혼주","77,000원"],["담당자지정","55,000원"],["헤어피스","165,000원"]],"opts":[["얼리스타트 5시~5시30분 이전","165,000원"],["얼리스타트 5시30분~6시 이전","11만원"]],"id":"2182"},{"n":"치치라보","base":"92만원","sub":[["본식 1회","82만원"],["여혼주","25만원"],["남혼주","66,000원"],["담당자지정","55,000원"],["헤어피스","165,000원"]],"opts":[["얼리스타트 4시~4시59분","25만원"],["얼리스타트 5시~5시29분","165,000원"],["얼리스타트 5시30분~5시59분","11만원"]],"id":"2179"},{"n":"꾸띠원","base":"84만원","sub":[["본식 1회","66만원"],["여혼주","22만원"],["남혼주","88,000원"],["담당자지정","55,000원"],["헤어피스","11만원"]],"opts":[["얼리스타트 4시/4시30분","22만원"],["얼리스타트 5시/5시30분","11만원"]],"id":"174"},{"n":"이엘","base":"100만원","sub":[["본식 1회","80만원"],["여혼주","23만원"],["남혼주","88,000원"],["담당자지정","55,000원"],["헤어피스","10만원"]],"opts":[["얼리스타트 5시/5시30분","11만원"]],"id":null},{"n":"플리페","base":"84만원","sub":[["본식 1회","73만원"],["여혼주","25만원"],["남혼주","99,000원"],["담당자지정","55,000원~ 165,000원"],["헤어피스","11만원"]],"opts":[["얼리스타트 4시~4시59분","22만원"],["얼리스타트 5시~5시59분","165,000원"]],"id":"972"},{"n":"유림메이크업앤헤어","base":"95만원","sub":[["본식 1회","87만원"],["여혼주","20만원"],["남혼주","66,000원"],["담당자지정","55,000원"],["헤어피스","13만원"]],"opts":[["얼리스타트 4시~4시55분","22만원"],["얼리스타트 5시~5시55분","165,000원"]],"id":"2201"},{"n":"로쉬","base":"95만원","sub":[["본식 1회","84만원"],["여혼주","25만원"],["남혼주","132,000원"],["담당자지정","55,000원~11만원"],["헤어피스","143,000원"]],"opts":[["얼리스타트 4시/4시30분","20만원"],["얼리스타트 5시/5시30분","15만원"]],"id":"2203"},{"n":"김선진끌로에","base":"85만원","sub":[["본식 1회","75만원"],["여혼주","26만원"],["남혼주","11만원"],["헤어피스","165,000원"]],"opts":[["얼리스타트 5시/5시30분","11만원"]],"id":"226"},{"n":"제이바이로이스타","base":"73만원","sub":[["본식 1회","65만원"],["여혼주","17만원"],["남혼주","55,000원"],["담당자지정","33,000원~11만원"],["헤어피스","11만원"]],"opts":[["얼리스타트 5시30분","11만원"]],"id":"177"},{"n":"히엘","base":"85만원","sub":[["본식 1회","78만원"],["여혼주","20만원"],["남혼주","77,000원"],["담당자지정","55,000원"],["헤어피스","11만원"]],"opts":[["얼리스타트 5시","165,000원"],["얼리스타트 5시30분","11만원"]],"id":"182"},{"n":"로나","base":"95만원","sub":[["본식 1회","80만원"],["여혼주","22만원"],["남혼주","66,000원"],["담당자지정","55,000원"],["헤어피스","15만원"]],"opts":[["얼리스타트 4시/4시30분","22만원"],["얼리스타트 5시/5시30분","122,000원"]],"id":null},{"n":"제이와이","base":"80만원","sub":[["본식 1회","75만원"],["여혼주","25만원"],["남혼주","66,000원"],["담당자지정","55,000원"],["헤어피스","143,000원"]],"opts":[["얼리스타트 5시~5시30분","11만원"]],"id":"2174"},{"n":"알루","base":"90만원","sub":[["본식 1회","80만원"],["여혼주","22만원"],["남혼주","66,000원"],["담당자지정","55,000원"],["헤어피스","11만원"]],"opts":[["얼리스타트 5시/5시30분","11만원"]],"id":"893"},{"n":"조이187","base":"125만원","sub":[["본식 1회","90만원"],["여혼주","30만원"],["남혼주","99,000원"],["담당자지정","55,000원~11만원"],["헤어피스","15만원"]],"opts":[["얼리스타트 4시/4시30분","22만원"],["얼리스타트 5시/5시30분","11만원"]],"id":"1124"},{"n":"비기닝","base":"88만원","sub":[["본식 1회","80만원"],["여혼주","22만원"],["남혼주","8만원"],["담당자지정","55,000원"],["헤어피스","16만원~26만원"]],"opts":[["얼리스타트 4시30분","22만원"],["얼리스타트 5시~5시30분","165,000원"]],"id":"695"},{"n":"김활란뮤제네프","base":"128만원","sub":[["본식 1회","95만원"],["여혼주","33만원~42만원"],["남혼주","11만원"],["담당자지정","55,000원"],["헤어피스","11만원"]],"opts":[["얼리스타트 5시","11만원"],["얼리스타트 5시30분","55,000원"]],"id":"2176"},{"n":"보이드바이박철","base":"95만원","sub":[["본식 1회","84만원"],["여혼주","20만원"],["남혼주","66,000원"],["담당자지정","55,000원"],["헤어피스","10만원"]],"opts":[["얼리스타트 5시/5시30분","11만원"]],"id":"292"},{"n":"앤드뮤","base":"100만원","sub":[["본식 1회","88만원"],["여혼주","28만원"],["남혼주","88,000원"],["담당자지정","55,000원"],["헤어피스","12만원"]],"opts":[["얼리스타트 4시~4시59분","22만원"],["얼리스타트 5시~5시59분","11만원"]],"id":"2248"},{"n":"메이븐","base":"88만원","sub":[["본식 1회","75만원"],["여혼주","25만원"],["남혼주","88,000원"],["담당자지정","55,000원"],["헤어피스","11만원"]],"opts":[["얼리스타트 4시~4시29분","22만원"],["얼리스타트 4시30분","165,000원"],["얼리스타트 5시~5시30분","11만원"]],"id":"2250"},{"n":"봉살롱","base":"95만원","sub":[["본식 1회","84만원"],["여혼주","25만원"],["남혼주","88,000원"],["헤어피스","17만원"]],"opts":[["얼리스타트 4시~4시59분","22만원"],["얼리스타트 5시~5시59분","11만원"]],"id":"2258"},{"n":"밈웨딩","base":"120만원","sub":[["본식 1회","100만원"],["여혼주","33만원"],["남혼주","11만원"],["담당자지정","55,000원"],["헤어피스","15만원"]],"opts":[["얼리스타트 4시/4시30분","22만원"],["얼리스타트 5시/5시30분","11만원"]],"id":"2264"},{"n":"벨드무아","base":"95만원","sub":[["본식 1회","84만원"],["여혼주","22만원"],["남혼주","88,000원"],["담당자지정","55,000원"],["헤어피스","10만원"]],"opts":[["얼리스타트 4시~4시59분","22만원"],["얼리스타트 5시~5시59분","11만원"]],"id":null},{"n":"청담어썸","base":"115만원","sub":[["본식 1회","84만원"],["여혼주","25만원"],["남혼주","77,000원"],["담당자지정","55,000원"],["헤어피스","127,000원"]],"opts":[["얼리스타트 4시~4시30분","22만원"],["얼리스타트 5시~5시30분","11만원"]],"id":"2287"}]}};
+</script>
+<script>
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function $(s, r){ return (r || document).querySelector(s); }
+function $all(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+function won(n){
+  n = Math.round(Number(n) || 0);
+  return n.toLocaleString("ko-KR") + "원";
+}
+function man(n){ /* 만원 number -> "123.4만원" or "-" */
+  if(n === null || n === undefined || isNaN(n)) return "-";
+  var v = Math.round(n * 10) / 10;
+  return (Math.abs(v) >= 100 ? v.toLocaleString("ko-KR") : v.toLocaleString("ko-KR", {maximumFractionDigits:1})) + "만원";
+}
+function wonShort(n){
+  n = Math.round(Number(n) || 0);
+  if(n % 10000 === 0) return (n / 10000) + "만원";
+  return n.toLocaleString("ko-KR") + "원";
+}
+function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function storeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function readJSON(k, d){ var s = storeGet(k); if(!s) return d; try{ return JSON.parse(s); }catch(e){ return d; } }
+function writeJSON(k, v){ storeSet(k, JSON.stringify(v)); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1900);
+}
+
+/* =========================================================
+   INDEX
+   ========================================================= */
+var TYPES = ["studio","dress","makeup","pic"];
+var TL = {studio:"스튜디오", dress:"드레스", makeup:"메이크업", pic:"본식사진"};
+var TI = {studio:"📷", dress:"👗", makeup:"💄", pic:"📸"};
+var BY = {studio:[], dress:[], makeup:[], pic:[]};
+var BMAP = {};
+DATA.brands.forEach(function(b){ BY[b.t].push(b); BMAP[b.t + ":" + b.id] = b; });
+var DISC_BY_ID = {};
+["studio","dress","makeup"].forEach(function(t){
+  DATA.disc[t].forEach(function(d){ if(d.id) DISC_BY_ID[t + ":" + d.id] = d; });
+});
+
+/* style badge class */
+function styleClass(style){
+  if(!style) return "none";
+  if(style.indexOf("인물") !== -1) return "st";
+  if(style.indexOf("배경") !== -1) return "ma";
+  if(style.indexOf("실크") !== -1) return "gr";
+  if(style.indexOf("비즈") !== -1) return "st";
+  if(style === "뽀용") return "st";
+  if(style === "과즙") return "gr";
+  if(style === "배우상") return "ma";
+  return "";
+}
+function styleBadge(b){
+  if(!b.style) return '<span class="badge none">스타일 미분류</span>';
+  return '<span class="badge ' + styleClass(b.style) + '">' + esc(b.style) + "</span>";
+}
+function bestBadge(b){ return b.best ? '<span class="badge best">BEST</span>' : ""; }
+
+/* style filter lists per type */
+var STYLES = {
+  studio: ["인물중심","인물+배경","배경중심","미분류"],
+  dress: ["실크","비즈","실크+비즈","미분류"],
+  makeup: ["뽀용","과즙","배우상"],
+  pic: []
+};
+function styleMatch(b, f){
+  if(f === "all") return true;
+  if(f === "best") return !!b.best;
+  if(f === "none") return !b.style;
+  return b.style === f;
+}
+function priceBands(list){
+  // list: brands → returns 3 bands based on min option price tertiles
+  var ps = list.map(function(b){ return minPrice(b); }).sort(function(a,b){ return a-b; });
+  if(!ps.length) return [];
+  var t1 = ps[Math.floor(ps.length/3)], t2 = ps[Math.floor(ps.length*2/3)];
+  return [
+    {key:"band0", label:"~" + wonShort(t1), test:function(p){ return p <= t1; }},
+    {key:"band1", label: wonShort(t1) + "~" + wonShort(t2), test:function(p){ return p > t1 && p <= t2; }},
+    {key:"band2", label: wonShort(t2) + "~", test:function(p){ return p > t2; }}
+  ];
+}
+function minPrice(b){ var m = Infinity; b.o.forEach(function(o){ if(o[2] < m) m = o[2]; }); return m === Infinity ? 0 : m; }
+function maxPrice(b){ var m = 0; b.o.forEach(function(o){ if(o[2] > m) m = o[2]; }); return m; }
+
+/* =========================================================
+   STATE
+   ========================================================= */
+var sel = {studio:null, dress:null, makeup:null, pic:null};
+TYPES.forEach(function(t){
+  var s = readJSON("sdm.sel." + t, null);
+  if(s && BMAP[t + ":" + s.id]) sel[t] = {id:s.id, oi: Math.min(s.oi || 0, BMAP[t + ":" + s.id].o.length - 1)};
+});
+var extrasState = readJSON("sdm.extras", {});
+var favs = readJSON("sdm.favs", []);
+var checkState = readJSON("sdm.checks", {});
+var regionState = storeGet("sdm.region") || "전국";
+var statGroup = "all";
+
+/* =========================================================
+   TABS
+   ========================================================= */
+var currentView = "calc";
+try { currentView = sessionStorage.getItem("sdm.view") || "calc"; } catch(e){}
+function setView(name){
+  currentView = name;
+  $all(".tab").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-view") === name ? "true" : "false"); });
+  $all(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + name); });
+  try{ sessionStorage.setItem("sdm.view", name); }catch(e){}
+  if(name === "stat"){ renderStat(); }
+  if(name === "dir"){ renderDir(); }
+  if(name === "check"){ renderChecks(); }
+  if(name === "calc"){ renderCalc(); }
+  window.scrollTo({top:0, behavior:"auto"});
+}
+$all(".tab").forEach(function(btn){ btn.addEventListener("click", function(){ setView(btn.getAttribute("data-view")); }); });
+
+/* =========================================================
+   CALCULATOR
+   ========================================================= */
+var EXTRAS = [
+  {id:"orig", l:"원본파일 구매비", h:"참가격 스튜디오 선택품목 · 전국 중간값", v:300000},
+  {id:"edit", l:"수정본 구매비", h:"참가격 스튜디오 선택품목 · 전국 중간값", v:175000},
+  {id:"helper_shoot", l:"헬퍼비 (촬영)", h:"참가격 드레스 선택품목 · 전국 중간값 (다이렉트 안내: 25만원~)", v:250000},
+  {id:"helper_main", l:"헬퍼비 (본식)", h:"참가격 드레스 선택품목 · 전국 중간값", v:250000},
+  {id:"dress_add", l:"드레스 추가 · 업그레이드 (1벌)", h:"참가격 스튜디오 '드레스 추가' 중간값 · 디자인 추가금은 별도(중간값 104.5만)", v:110000},
+  {id:"fitting", l:"피팅비 (드레스투어)", h:"참가격 드레스 '기본 피팅비' 중간값 · 다이렉트 안내: 업체당 5.5만~22만", v:55000},
+  {id:"early", l:"얼리스타트비 (메이크업)", h:"참가격 메이크업 선택품목 · 전국 중간값", v:136000},
+  {id:"hair", l:"헤어변형", h:"참가격 메이크업 선택품목 · 전국 중간값", v:350000},
+  {id:"staff_studio", l:"스튜디오 작가 · 담당자 지정", h:"참가격 스튜디오 선택품목 · 전국 중간값", v:185000},
+  {id:"staff_makeup", l:"메이크업 담당자 지정", h:"참가격 메이크업 선택품목 · 전국 중간값", v:55000},
+  {id:"night", l:"야간촬영 추가", h:"참가격 스튜디오 선택품목 · 전국 중간값", v:160000},
+  {id:"second", l:"2부 드레스", h:"참가격 드레스 선택품목 · 전국 중간값", v:400000},
+  {id:"firstwear", l:"퍼스트웨어", h:"참가격 드레스 선택품목 · 전국 중간값", v:1000000},
+  {id:"mother", l:"여성 혼주 헤어&amp;메이크업", h:"참가격 메이크업 선택품목 · 전국 중간값", v:264000},
+  {id:"travel", l:"촬영 출장비 (스튜디오)", h:"참가격 스튜디오 선택품목 · 전국 중간값", v:200000},
+  {id:"bouquet", l:"부케", h:"다이렉트 견적 불포함 안내: 14만원~", v:140000}
+];
+var DISCOUNT_DIRECT = 500000;
+var POINT_TOTAL = 300000;
+
+function selPrice(t){
+  if(!sel[t]) return 0;
+  var b = BMAP[t + ":" + sel[t].id];
+  if(!b) return 0;
+  var o = b.o[sel[t].oi] || b.o[0];
+  return o[2];
+}
+function selBrand(t){ return sel[t] ? BMAP[t + ":" + sel[t].id] : null; }
+function selOpt(t){
+  if(!sel[t]) return null;
+  var b = BMAP[t + ":" + sel[t].id];
+  return b.o[sel[t].oi] || b.o[0];
+}
+
+function renderCalc(){
+  // selection cards
+  var html = "";
+  TYPES.forEach(function(t){
+    var b = selBrand(t);
+    if(!b){
+      html += '<article class="sel-card vacant">' +
+        '<div class="sel-cat"><div><span class="k">' + t + '</span><span class="ko">' + TL[t] + '</span></div></div>' +
+        '<h3 class="sel-brand" style="color:var(--ink-mute)">업체를 골라 주세요</h3>' +
+        '<p class="sel-detail">' + TI[t] + ' ' + TL[t] + ' 업체를 고르면 옵션과 가격이 담겨요.</p>' +
+        '<div class="sel-actions"><button class="btn primary block sel-empty-btn" type="button" data-pick="' + t + '">' + TL[t] + ' 고르기</button></div>' +
+      '</article>';
+      return;
+    }
+    var oi = sel[t].oi;
+    var o = b.o[oi] || b.o[0];
+    var selHTML = "";
+    if(b.o.length > 1){
+      selHTML = '<select class="sel-opt" data-opt="' + t + '" aria-label="' + TL[t] + ' 구성 선택">' +
+        b.o.map(function(x, i){ return '<option value="' + i + '"' + (i === oi ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join("") +
+      '</select>';
+    } else {
+      selHTML = '<div class="sel-opt" style="opacity:.85">' + esc(o[1]) + '</div>';
+    }
+    html += '<article class="sel-card">' +
+      '<div class="sel-cat"><div><span class="k">' + t + '</span><span class="ko">' + TL[t] + '</span></div>' +
+      '<button class="btn sm ghost" type="button" data-pick="' + t + '">변경</button></div>' +
+      '<div class="badge-row">' + bestBadge(b) + styleBadge(b) + '</div>' +
+      '<h3 class="sel-brand">' + esc(b.n) + '</h3>' +
+      selHTML +
+      '<div class="sel-price">' + won(o[2]) + '<small>일반 견적 기준</small></div>' +
+      '<p class="sel-detail">' + esc(o[3] || "") + '</p>' +
+      (o[4] ? '<p class="tiny" style="color:var(--gold);font-weight:600">⚠️ 업체 직접 결제 안내가 붙은 옵션이에요. 아래 라벨 금액을 꼭 확인하세요.</p>' : '') +
+    '</article>';
+  });
+  $("#selGrid").innerHTML = html;
+
+  // summary
+  var chosen = TYPES.filter(function(t){ return !!sel[t]; });
+  var sumCard = $("#sumCard");
+  if(chosen.length < 2){
+    sumCard.innerHTML = '<p class="tiny" style="font-size:13px;color:var(--ink-soft)">업체를 <b>2곳 이상</b> 고르면 견적이 나와요. 지금 <b>' + chosen.length + '곳</b> 선택됨.</p>';
+  } else {
+    var rows = "";
+    chosen.forEach(function(t){
+      var b = selBrand(t), o = selOpt(t);
+      rows += '<div class="line"><span>' + TI[t] + ' ' + esc(b.n) + ' <small>' + esc(o[1]) + '</small></span><span class="v">' + won(o[2]) + '</span></div>';
+    });
+    var total = chosen.reduce(function(a,t){ return a + selPrice(t); }, 0);
+    var direct = total - DISCOUNT_DIRECT;
+    var finalP = direct - POINT_TOTAL;
+    sumCard.innerHTML = rows +
+      '<div class="line minus"><span>일반 웨딩컨설팅 견적</span><span class="v">' + won(total) + '</span></div>' +
+      '<div class="line minus"><span>다이렉트 할인 <small>모든 조합 −50만원</small></span><span class="v">−' + won(DISCOUNT_DIRECT) + '</span></div>' +
+      '<div class="line minus"><span>포인트 혜택 7종 <small>카페가입·지인소개·박람회·댓글·상담·후기·인스타</small></span><span class="v">−' + won(POINT_TOTAL) + '</span></div>' +
+      '<div class="line total"><span>최종 혜택가</span><span class="v">' + won(finalP) + '</span></div>';
+  }
+  renderExtras();
+  renderTotal();
+  $("#statFav").textContent = favs.length;
+}
+
+function renderExtras(){
+  var html = "";
+  EXTRAS.forEach(function(x){
+    var st = extrasState[x.id] || {};
+    var on = !!st.on;
+    var val = (st.val === undefined) ? x.v : st.val;
+    html += '<div class="extra' + (on ? ' on' : '') + '" data-extra-row="' + x.id + '">' +
+      '<input type="checkbox" id="ex_' + x.id + '" data-extra="' + x.id + '"' + (on ? ' checked' : '') + '>' +
+      '<label class="lb" for="ex_' + x.id + '">' + x.l + '<small>' + x.h + '</small></label>' +
+      '<span class="amt"><input type="number" inputmode="numeric" step="10000" min="0" data-extra-amt="' + x.id + '" value="' + val + '" aria-label="' + x.l + ' 금액"><span>원</span></span>' +
+    '</div>';
+  });
+  $("#extraList").innerHTML = html;
+}
+function extrasSum(){
+  var s = 0;
+  EXTRAS.forEach(function(x){
+    var st = extrasState[x.id] || {};
+    if(st.on) s += Number(st.val === undefined ? x.v : st.val) || 0;
+  });
+  return s;
+}
+function renderTotal(){
+  var chosen = TYPES.filter(function(t){ return !!sel[t]; });
+  var total = chosen.reduce(function(a,t){ return a + selPrice(t); }, 0);
+  var finalP = chosen.length >= 2 ? total - DISCOUNT_DIRECT - POINT_TOTAL : 0;
+  var ex = extrasSum();
+  $("#totalCard").innerHTML =
+    '<div class="line"><span>최종 혜택가</span><span class="v">' + (finalP ? won(finalP) : "-") + '</span></div>' +
+    '<div class="line"><span>추가금 합계</span><span class="v">+' + won(ex) + '</span></div>' +
+    '<div class="line total big"><span>예상 총예산</span><span class="v">' + (finalP ? won(finalP + ex) : "-") + '</span></div>';
+}
+$("#selGrid").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-pick]");
+  if(btn) openPicker(btn.getAttribute("data-pick"));
+});
+$("#selGrid").addEventListener("change", function(e){
+  var selEl = e.target.closest("[data-opt]");
+  if(!selEl) return;
+  var t = selEl.getAttribute("data-opt");
+  sel[t].oi = Number(selEl.value) || 0;
+  writeJSON("sdm.sel." + t, sel[t]);
+  renderCalc();
+});
+$("#extraList").addEventListener("change", function(e){
+  var cb = e.target.closest("[data-extra]");
+  if(cb){
+    var id = cb.getAttribute("data-extra");
+    extrasState[id] = extrasState[id] || {};
+    extrasState[id].on = cb.checked;
+    writeJSON("sdm.extras", extrasState);
+    cb.closest(".extra").classList.toggle("on", cb.checked);
+    renderTotal();
+    return;
+  }
+  var amt = e.target.closest("[data-extra-amt]");
+  if(amt){
+    var id2 = amt.getAttribute("data-extra-amt");
+    var v = Math.max(0, Number(String(amt.value).replace(/[^\d]/g, "")) || 0);
+    extrasState[id2] = extrasState[id2] || {};
+    extrasState[id2].val = v;
+    writeJSON("sdm.extras", extrasState);
+    renderTotal();
+  }
+});
+$("#btnResetSel").addEventListener("click", function(){
+  if(!confirm("고른 업체 4곳을 모두 비울까요?")) return;
+  TYPES.forEach(function(t){ sel[t] = null; storeDel("sdm.sel." + t); });
+  renderCalc();
+  toast("선택을 비웠어요");
+});
+$("#btnGoDir").addEventListener("click", function(){ setView("dir"); });
+
+/* =========================================================
+   PICKER
+   ========================================================= */
+var pkType = "studio", pkFilter = "all", pkQ = "";
+function openPicker(t){
+  pkType = t; pkFilter = "all"; pkQ = "";
+  $("#pkTitle").textContent = TL[t] + " 업체 고르기";
+  $("#pkSearch").value = "";
+  $("#pkSearch").parentElement.classList.remove("has");
+  renderPkChips();
+  renderPkList();
+  $("#picker").classList.add("open");
+  $("#picker").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  setTimeout(function(){ try{ $("#pkSearch").focus(); }catch(e){} }, 120);
+}
+function closePicker(){
+  $("#picker").classList.remove("open");
+  $("#picker").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+$("#picker").addEventListener("click", function(e){ if(e.target.closest("[data-close]")) closePicker(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && $("#picker").classList.contains("open")) closePicker(); });
+
+function renderPkChips(){
+  var list = BY[pkType];
+  var bands = priceBands(list);
+  var chips = [{k:"all", l:"전체", n:list.length}, {k:"best", l:"BEST", n:list.filter(function(b){ return b.best; }).length}];
+  STYLES[pkType].forEach(function(s){
+    var n = list.filter(function(b){ return (s === "미분류") ? !b.style : b.style === s; }).length;
+    if(n) chips.push({k:"style:" + s, l:s, n:n});
+  });
+  bands.forEach(function(bd){ chips.push({k:"price:" + bd.key, l:bd.label, n:list.filter(function(b){ return bd.test(minPrice(b)); }).length}); });
+  $("#pkChips").innerHTML = chips.map(function(c){
+    return '<button class="chip" type="button" data-pkf="' + esc(c.k) + '" aria-pressed="' + (pkFilter === c.k ? "true" : "false") + '">' + esc(c.l) + '<span class="c">' + c.n + '</span></button>';
+  }).join("");
+}
+$("#pkChips").addEventListener("click", function(e){
+  var b = e.target.closest("[data-pkf]"); if(!b) return;
+  pkFilter = b.getAttribute("data-pkf"); renderPkChips(); renderPkList();
+});
+function filterBrands(list, q, filter){
+  var bands = priceBands(list);
+  var band = null;
+  if(filter.indexOf("price:") === 0){
+    var bk = filter.slice(6);
+    bands.forEach(function(bd){ if(bd.key === bk) band = bd; });
+  }
+  var qq = q.trim().toLowerCase();
+  return list.filter(function(b){
+    if(filter === "best" && !b.best) return false;
+    if(filter.indexOf("style:") === 0){
+      var s = filter.slice(6);
+      if(s === "미분류"){ if(b.style) return false; }
+      else if(b.style !== s) return false;
+    }
+    if(band && !band.test(minPrice(b))) return false;
+    if(!qq) return true;
+    var hay = [b.n, b.style || ""].concat(b.ev || []).concat(Object.keys(b.tag).reduce(function(a,k){ return a.concat(b.tag[k]); }, [])).join(" ").toLowerCase();
+    return hay.indexOf(qq) !== -1;
+  });
+}
+function renderPkList(){
+  var res = filterBrands(BY[pkType], pkQ, pkFilter);
+  res = res.slice().sort(function(a,b){ return a.n.localeCompare(b.n, "ko"); });
+  if(!res.length){ $("#pkList").innerHTML = '<p class="empty">조건에 맞는 업체가 없어요.</p>'; return; }
+  $("#pkList").innerHTML = res.map(function(b){
+    var o = b.o[0];
+    var cur = sel[pkType] && sel[pkType].id === b.id;
+    return '<button class="pk-item" type="button" data-pk="' + esc(b.id) + '"' + (cur ? ' style="border-color:var(--rose);background:var(--rose-soft)"' : '') + '>' +
+      '<span><span class="badge-row" style="margin-bottom:3px">' + bestBadge(b) + styleBadge(b) + '</span>' +
+      '<span class="nm">' + esc(b.n) + '</span>' +
+      '<div class="mt">' + esc(optLabelShort(b)) + '</div></span>' +
+      '<span class="pr">' + wonShort(minPrice(b)) + (b.o.length > 1 ? "~" : "") + '</span>' +
+    '</button>';
+  }).join("");
+}
+function optLabelShort(b){
+  if(b.o.length === 1) return b.o[0][1];
+  return b.o[0][1] + " 외 " + (b.o.length - 1) + "개 구성";
+}
+$("#pkList").addEventListener("click", function(e){
+  var b = e.target.closest("[data-pk]"); if(!b) return;
+  var id = b.getAttribute("data-pk");
+  sel[pkType] = {id:id, oi:0};
+  writeJSON("sdm.sel." + pkType, sel[pkType]);
+  closePicker();
+  renderCalc();
+  toast(TL[pkType] + " · " + BMAP[pkType + ":" + id].n + " 선택");
+});
+$("#pkSearch").addEventListener("input", function(){
+  pkQ = this.value;
+  this.parentElement.classList.toggle("has", !!this.value);
+  renderPkList();
+});
+$("#pkClear").addEventListener("click", function(){
+  $("#pkSearch").value = ""; pkQ = ""; this.parentElement.classList.remove("has"); renderPkList();
+});
+
+/* =========================================================
+   STAT (참가격)
+   ========================================================= */
+var A17 = DATA.stats.areas17, A7 = DATA.stats.areas7;
+var AREA7_MAP = {
+  "전국":"전국", "수도권":"수도권", "비수도권":"비수도권",
+  "서울(강남)":"서울", "서울(강남외)":"서울",
+  "경기도":"경인", "인천":"경인",
+  "부산":"4대 광역시·통합특별시", "대구":"4대 광역시·통합특별시", "대전":"4대 광역시·통합특별시", "울산":"4대 광역시·통합특별시", "전남광주":"4대 광역시·통합특별시",
+  "강원도":"이외 지역", "충청도":"이외 지역", "전북":"이외 지역", "경상도":"이외 지역", "제주도":"이외 지역"
+};
+function fmtW(v){ return (v === null || v === undefined || isNaN(v)) ? "-" : (Math.round(v*10)/10).toLocaleString("ko-KR"); }
+function statGroupByKey(k){ for(var i=0;i<DATA.stats.groups.length;i++){ if(DATA.stats.groups[i].key === k) return DATA.stats.groups[i]; } return null; }
+function statRow(g, item, region){
+  var areas = g.a === 17 ? A17 : A7;
+  var nm = g.a === 17 ? region : (AREA7_MAP[region] || "전국");
+  var i = areas.indexOf(nm);
+  if(i < 0) i = 0;
+  return {areaName: nm, idx:i, v:item.d[i]};
+}
+
+function initRegionSelect(){
+  var el = $("#regionSel");
+  el.innerHTML = A17.map(function(a){ return '<option value="' + esc(a) + '"' + (a === regionState ? " selected" : "") + '>' + esc(a) + '</option>'; }).join("");
+}
+$("#regionSel").addEventListener("change", function(){
+  regionState = this.value; storeSet("sdm.region", regionState);
+  renderCmp(); renderStatTable();
+});
+
+function renderStat(){ renderCmp(); renderStatChips(); renderStatTable(); renderDisc(); }
+
+function myValues(){
+  var st = sel ? selPrice("studio") : 0, dr = selPrice("dress"), mk = selPrice("makeup"), pc = selPrice("pic");
+  var sdm = (sel.studio && sel.dress && sel.makeup) ? (st + dr + mk) : null;
+  return {st: sel.studio ? st : null, dr: sel.dress ? dr : null, mk: sel.makeup ? mk : null, pc: sel.pic ? pc : null, sdm:sdm};
+}
+function pctIn(v, lo, hi){ if(hi <= lo) return 50; return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); }
+function cmpCard(title, sub, row, myVal, myLabel, note){
+  // row.v = [low10, low25, mid, high25, high10, avg, cnt] in 만원
+  var v = row.v.map(function(x){ return x === null ? null : x * 10000; });
+  if(v[2] === null || row.v[6] === 0){
+    return '<div class="cmp"><div class="cmp-top"><b>' + esc(title) + '</b><span class="rg">' + esc(row.areaName) + '</span></div><p class="cmp-note">' + esc(row.areaName) + '은(는) 표본이 부족해 시세가 공개되지 않았어요. 다른 지역을 골라 보세요.</p></div>';
+  }
+  var lo = Math.min(v[0] == null ? v[1] : v[0], myVal == null ? Infinity : myVal);
+  var hi = Math.max(v[4] == null ? v[3] : v[4], myVal == null ? -Infinity : myVal);
+  if(!isFinite(lo)) lo = v[1]; if(!isFinite(hi)) hi = v[3];
+  if(hi <= lo) hi = lo + 1;
+  var p10 = pctIn(v[0] == null ? v[1] : v[0], lo, hi), p25 = pctIn(v[1], lo, hi), mid = pctIn(v[2], lo, hi),
+      p75 = pctIn(v[3], lo, hi), p90 = pctIn(v[4] == null ? v[3] : v[4], lo, hi);
+  var meHTML = "";
+  var posText = "";
+  if(myVal != null){
+    var pm = pctIn(myVal, lo, hi);
+    var cls = pm > 82 ? "right" : (pm < 18 ? "left" : "");
+    meHTML = '<div class="me ' + cls + '" style="left:' + pm.toFixed(1) + '%"><span class="tag">' + esc(myLabel || "내 견적") + '</span></div>';
+    if(myVal < v[1]) posText = "하위 25% 구간보다 낮아요";
+    else if(myVal < v[2]) posText = "하위 25% ~ 중간값 사이예요";
+    else if(myVal < v[3]) posText = "중간값 ~ 상위 25% 사이예요";
+    else posText = "상위 25% 구간보다 높아요";
+  }
+  return '<div class="cmp">' +
+    '<div class="cmp-top"><b>' + esc(title) + '</b><span class="rg">' + esc(row.areaName) + ' · 표본 ' + row.v[6].toLocaleString("ko-KR") + '건</span></div>' +
+    (myVal != null ? '<div class="cmp-my">' + won(myVal) + '<small>' + esc(myLabel || "") + '</small></div>' : '<div class="cmp-my" style="color:var(--ink-mute);font-size:14px">아직 고른 업체가 없어요</div>') +
+    '<div class="track">' +
+      '<div class="base"></div>' +
+      '<div class="p10" style="left:' + p10.toFixed(1) + '%;width:' + Math.max(0, p90 - p10).toFixed(1) + '%"></div>' +
+      '<div class="p25" style="left:' + p25.toFixed(1) + '%;width:' + Math.max(0, p75 - p25).toFixed(1) + '%"></div>' +
+      '<div class="mid" style="left:' + mid.toFixed(1) + '%"></div>' +
+      meHTML +
+    '</div>' +
+    '<div class="cmp-scale"><span>하위25% <b>' + fmtW(v[1]) + '</b></span><span>중간값 <b>' + fmtW(v[2]) + '</b></span><span>상위25% <b>' + fmtW(v[3]) + '</b></span><span>평균 <b>' + fmtW(v[5]) + '</b></span></div>' +
+    '<p class="cmp-note">' + sub + (posText ? '<br><b style="color:var(--rose-deep)">→ 내 견적은 ' + posText + '</b>' : '') + (note ? '<br>' + note : '') + '</p>' +
+  '</div>';
+}
+function renderCmp(){
+  var mv = myValues();
+  var out = "";
+  // 1) 스드메 패키지
+  var g = statGroupByKey("sdm");
+  var row = statRow(g, g.items[0], regionState);
+  out += cmpCard("스드메 패키지 (계약금액)", "스튜디오 + 드레스 + 메이크업 합계와 비교해요.", row, mv.sdm, "내 스드메 3종 합계 (일반 견적)",
+    (mv.sdm != null ? "다이렉트 할인·포인트(−80만원) 반영 시 " + won(Math.max(0, mv.sdm - DISCOUNT_DIRECT - POINT_TOTAL)) : "계산기에서 스튜디오·드레스·메이크업을 고르면 내 위치가 표시돼요."));
+  // 2) 스튜디오
+  g = statGroupByKey("studio"); row = statRow(g, g.items[0], regionState);
+  out += cmpCard("스튜디오 기본가격", "20p 앨범·20R 액자 기준.", row, mv.st, "내 스튜디오", "");
+  // 3) 드레스 (본식+촬영)
+  g = statGroupByKey("dress");
+  var ditem = g.items.filter(function(x){ return x.n.indexOf("본식+촬영") !== -1; })[0] || g.items[0];
+  row = statRow(g, ditem, regionState);
+  var dNote = (sel.dress && selOpt("dress") && selOpt("dress")[1].indexOf("본식") === -1 && selOpt("dress")[1].indexOf("촬영") !== -1) ? "고른 옵션은 '촬영만'이라 본식+촬영 기준과 구성이 달라요." : "";
+  out += cmpCard("드레스 (본식+촬영) 기본가격", "드레스 3벌 + 본식 1벌 기준.", row, mv.dr, "내 드레스", dNote);
+  // 4) 메이크업 — 직급 매칭
+  g = statGroupByKey("makeup");
+  var mlab = sel.makeup && selOpt("makeup") ? selOpt("makeup")[1] : "";
+  var pick = g.items[0];
+  g.items.forEach(function(it){ if(mlab && mlab.indexOf(it.n.replace(/\(|\)|기본가격/g, "")) !== -1) pick = it; });
+  row = statRow(g, pick, regionState);
+  out += cmpCard("메이크업 기본가격 · " + pick.n.replace("기본가격", ""), "원장·부원장·실장 직급별 시세예요. 고른 옵션의 직급에 맞춰 비교해요.", row, mv.mk, "내 메이크업", (mv.mk != null ? "" : "계산기에서 메이크업을 고르면 직급에 맞는 시세와 비교해요."));
+  $("#cmpArea").innerHTML = out;
+}
+
+function renderStatChips(){
+  var gs = DATA.stats.groups;
+  var chips = [{k:"all", l:"전체"}].concat(gs.map(function(g){ return {k:g.key, l:g.label}; }));
+  $("#statChips").innerHTML = chips.map(function(c){
+    return '<button class="chip" type="button" data-stg="' + c.k + '" aria-pressed="' + (statGroup === c.k ? "true" : "false") + '">' + esc(c.l) + '</button>';
+  }).join("");
+}
+$("#statChips").addEventListener("click", function(e){
+  var b = e.target.closest("[data-stg]"); if(!b) return;
+  statGroup = b.getAttribute("data-stg"); renderStatChips(); renderStatTable();
+});
+var openStatRow = null;
+function renderStatTable(){
+  var gs = DATA.stats.groups.filter(function(g){ return statGroup === "all" || g.key === statGroup; });
+  var html = '<table class="tbl"><thead><tr><th>품목</th><th>하위25%</th><th>중간값</th><th>상위25%</th><th>평균</th><th>표본</th></tr></thead><tbody>';
+  gs.forEach(function(g){
+    var areas = g.a === 17 ? A17 : A7;
+    var nm = g.a === 17 ? regionState : (AREA7_MAP[regionState] || "전국");
+    html += '<tr class="grouphdr"><td colspan="6">' + esc(g.label) + ' · ' + esc(nm) + (g.a === 7 ? ' (선택품목 7구역 기준)' : '') + '<div style="font-weight:400;font-size:11px;opacity:.85">' + esc(g.desc) + '</div></td></tr>';
+    g.items.forEach(function(it, idx){
+      var r = statRow(g, it, regionState);
+      var key = g.key + ":" + idx;
+      var open = openStatRow === key;
+      html += '<tr class="item' + (open ? ' active' : '') + '" data-statrow="' + key + '"><td>' + esc(it.n) + '</td><td>' + fmtW(r.v[1]) + '</td><td><b>' + fmtW(r.v[2]) + '</b></td><td>' + fmtW(r.v[3]) + '</td><td>' + fmtW(r.v[5]) + '</td><td>' + (r.v[6] ? r.v[6].toLocaleString("ko-KR") : "-") + '</td></tr>';
+      if(open){
+        html += '<tr><td colspan="6" style="padding:0 0 6px;text-align:left"><div class="tbl-wrap subtable" style="border-radius:0;border-left:0;border-right:0"><table class="tbl sub"><thead><tr><th>지역</th><th>하위10%</th><th>하위25%</th><th>중간값</th><th>상위25%</th><th>상위10%</th><th>평균</th><th>표본</th></tr></thead><tbody>' +
+        areas.map(function(a, i){
+          var d = it.d[i];
+          return '<tr' + (a === nm ? ' class="sel"' : '') + '><td>' + esc(a) + '</td><td>' + fmtW(d[0]) + '</td><td>' + fmtW(d[1]) + '</td><td>' + fmtW(d[2]) + '</td><td>' + fmtW(d[3]) + '</td><td>' + fmtW(d[4]) + '</td><td>' + fmtW(d[5]) + '</td><td>' + (d[6] ? d[6].toLocaleString("ko-KR") : "-") + '</td></tr>';
+        }).join("") + '</tbody></table></div></td></tr>';
+      }
+    });
+  });
+  html += '</tbody></table>';
+  $("#statTable").innerHTML = html;
+  $("#statUnit").textContent = "단위: 만원 · 선택 지역: " + regionState + (statGroup !== "all" ? "" : "");
+}
+$("#statTable").addEventListener("click", function(e){
+  var tr = e.target.closest("[data-statrow]"); if(!tr) return;
+  var key = tr.getAttribute("data-statrow");
+  openStatRow = (openStatRow === key) ? null : key;
+  renderStatTable();
+});
+
+/* ---- disclosure (참가격 공개 가격표) ---- */
+var discType = "studio", discQ = "";
+function renderDisc(){
+  $("#discIntro").innerHTML = '<b style="font-size:13px">참가격에 개별 업체 공개 가격표가 등록돼 있어요</b>' +
+    '<p class="tiny" style="margin-top:5px">한국소비자원 참가격 <b>중요정보공개(결혼준비대행) &gt; 서울(강남)</b> 게시판에 대행업체별 공개 가격표 파일이 첨부돼 있고, 다이렉트결혼준비(주)다이렉트컴즈의 공개 가격표(<b>다이렉트결혼준비((주)다이렉트컴즈).xlsx</b>, 자료 공개일 <b>2026-05-28</b>)를 여기에 정리했어요. 스튜디오는 ‘성수기 오후타임 사진촬영 단품’, 드레스는 ‘투어 없이 진행 기준’, 메이크업은 ‘실장 직급 기준’이라고 원문에 적혀 있어요. 5월 공개 자료라 지금 견적 계산기 숫자와 다를 수 있어요.</p>';
+  var tabs = [{k:"studio", l:"스튜디오", n:DATA.disc.studio.length}, {k:"dress", l:"드레스", n:DATA.disc.dress.length}, {k:"makeup", l:"메이크업", n:DATA.disc.makeup.length}];
+  $("#discTabs").innerHTML = tabs.map(function(t){
+    return '<button class="chip" type="button" data-disct="' + t.k + '" aria-pressed="' + (discType === t.k ? "true" : "false") + '">' + t.l + '<span class="c">' + t.n + '</span></button>';
+  }).join("");
+  renderDiscList();
+}
+$("#discTabs").addEventListener("click", function(e){
+  var b = e.target.closest("[data-disct]"); if(!b) return;
+  discType = b.getAttribute("data-disct"); renderDisc();
+});
+function renderDiscList(){
+  var list = DATA.disc[discType];
+  var q = discQ.trim().toLowerCase();
+  if(q) list = list.filter(function(x){ return x.n.toLowerCase().indexOf(q) !== -1; });
+  if(!list.length){ $("#discList").innerHTML = '<p class="empty">검색 결과가 없어요.</p>'; return; }
+  $("#discList").innerHTML = list.map(function(x){
+    var sub = (x.sub || []).map(function(p){ return esc(p[0]) + " " + esc(p[1]); }).join(" · ");
+    var opts = (x.opts || []).map(function(p){ return esc(p[0]) + (p[1] ? " " + esc(p[1]) : ""); }).join(" · ");
+    return '<div class="disc-row">' +
+      '<div class="top"><span class="nm">' + esc(x.n) + '</span><span class="bs">' + esc(x.base) + '</span></div>' +
+      (sub ? '<div class="sub">' + sub + '</div>' : '') +
+      (opts ? '<div class="opts">' + opts + '</div>' : '') +
+    '</div>';
+  }).join("");
+}
+$("#discSearch").addEventListener("input", function(){
+  discQ = this.value; this.parentElement.classList.toggle("has", !!this.value); renderDiscList();
+});
+$("#discClear").addEventListener("click", function(){
+  $("#discSearch").value = ""; discQ = ""; this.parentElement.classList.remove("has"); renderDiscList();
+});
+
+/* =========================================================
+   DIRECTORY
+   ========================================================= */
+var dirState = {type:"studio", q:"", filter:"all", sort:"name"};
+function renderDir(){ renderFavs(); renderDirTabs(); renderDirFilters(); renderDirGrid(); }
+function renderDirTabs(){
+  $("#dirTabs").innerHTML = TYPES.map(function(t){
+    return '<button class="chip" type="button" data-dirt="' + t + '" aria-pressed="' + (dirState.type === t ? "true" : "false") + '">' + TI[t] + ' ' + TL[t] + '<span class="c">' + BY[t].length + '</span></button>';
+  }).join("");
+}
+$("#dirTabs").addEventListener("click", function(e){
+  var b = e.target.closest("[data-dirt]"); if(!b) return;
+  dirState.type = b.getAttribute("data-dirt"); dirState.filter = "all"; dirState.q = "";
+  $("#dirSearch").value = ""; $("#dirSearch").parentElement.classList.remove("has");
+  renderDir();
+});
+function renderDirFilters(){
+  var list = BY[dirState.type];
+  var bands = priceBands(list);
+  var chips = [{k:"all", l:"전체", n:list.length}, {k:"best", l:"BEST", n:list.filter(function(b){ return b.best; }).length}];
+  STYLES[dirState.type].forEach(function(s){
+    var n = list.filter(function(b){ return (s === "미분류") ? !b.style : b.style === s; }).length;
+    if(n) chips.push({k:"style:" + s, l:s, n:n});
+  });
+  bands.forEach(function(bd){ chips.push({k:"price:" + bd.key, l:bd.label, n:list.filter(function(b){ return bd.test(minPrice(b)); }).length}); });
+  $("#dirFilters").innerHTML = chips.map(function(c){
+    return '<button class="chip" type="button" data-dirf="' + esc(c.k) + '" aria-pressed="' + (dirState.filter === c.k ? "true" : "false") + '">' + esc(c.l) + '<span class="c">' + c.n + '</span></button>';
+  }).join("");
+}
+$("#dirFilters").addEventListener("click", function(e){
+  var b = e.target.closest("[data-dirf]"); if(!b) return;
+  dirState.filter = b.getAttribute("data-dirf"); renderDirFilters(); renderDirGrid();
+});
+$("#dirSearch").addEventListener("input", function(){
+  dirState.q = this.value; this.parentElement.classList.toggle("has", !!this.value); renderDirGrid();
+});
+$("#dirClear").addEventListener("click", function(){
+  $("#dirSearch").value = ""; dirState.q = ""; this.parentElement.classList.remove("has"); renderDirGrid();
+});
+$("#dirSort").addEventListener("change", function(){ dirState.sort = this.value; renderDirGrid(); });
+
+function tagLine(b){
+  var t = b.tag || {}; var parts = [];
+  if(t.method && t.method.length) parts.push(t.method.join("/"));
+  if(t.loc && t.loc.length) parts.push(t.loc.join("/"));
+  if(t.bg && t.bg.length) parts.push(t.bg.join("/"));
+  if(t.origin && t.origin.length) parts.push(t.origin.join("/"));
+  if(t.mood && t.mood.length) parts.push(t.mood.join("/"));
+  if(t.opt && t.opt.length) parts.push(t.opt.join("/"));
+  return parts.length ? parts.join(" · ") : "";
+}
+function dirCardHTML(b){
+  var key = b.t + ":" + b.id;
+  var isFav = favs.indexOf(key) !== -1;
+  var dc = DISC_BY_ID[key];
+  var opts = b.o.slice(0, 3).map(function(o){
+    return '<div class="row"><span>' + esc(o[1]) + '</span><span class="p">' + won(o[2]) + '</span></div>';
+  }).join("");
+  if(b.o.length > 3) opts += '<div class="row"><span style="color:var(--ink-mute)">외 ' + (b.o.length - 3) + '개 구성</span><span></span></div>';
+  var memo = storeGet("sdm.memo." + key) || "";
+  return '<article class="card" data-brand="' + esc(key) + '">' +
+    '<div class="card-top"><div><span class="badge-row">' + bestBadge(b) + styleBadge(b) + '</span><h3>' + esc(b.n) + '</h3></div>' +
+    '<button class="fav" type="button" data-fav="' + esc(key) + '" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="' + esc(b.n) + ' 찜하기">' + (isFav ? "★" : "☆") + '</button></div>' +
+    (tagLine(b) ? '<p class="meta">' + esc(tagLine(b)) + '</p>' : '') +
+    '<div class="opts-mini">' + opts + '</div>' +
+    (b.o[0] && b.o[0][3] ? '<p class="desc">' + esc(b.o[0][3]) + '</p>' : '') +
+    '<div class="card-foot"><span>' + (dc ? '참가격 공개 ' + esc(dc.base) : (b.ev && b.ev[0] ? esc(b.ev[0]).slice(0, 40) : '')) + '</span>' + (b.dw ? '<a href="' + esc(b.dw) + '" target="_blank" rel="noopener">공식 상세 ↗</a>' : '') + '</div>' +
+    '<textarea class="memo" data-memo="' + esc(key) + '" placeholder="메모 (예: 상담 날짜, 추가금 조건)">' + esc(memo) + '</textarea>' +
+  '</article>';
+}
+function renderDirGrid(){
+  var list = filterBrands(BY[dirState.type], dirState.q, dirState.filter);
+  list = list.slice();
+  var s = dirState.sort;
+  list.sort(function(a,b){
+    if(s === "low") return minPrice(a) - minPrice(b);
+    if(s === "high") return minPrice(b) - minPrice(a);
+    if(s === "best") return (b.best - a.best) || a.n.localeCompare(b.n, "ko");
+    return a.n.localeCompare(b.n, "ko");
+  });
+  $("#dirCount").textContent = list.length;
+  if(!list.length){ $("#dirGrid").innerHTML = '<p class="empty">조건에 맞는 업체가 없어요.</p>'; return; }
+  $("#dirGrid").innerHTML = list.map(dirCardHTML).join("");
+}
+$("#dirGrid").addEventListener("click", function(e){
+  var f = e.target.closest("[data-fav]"); if(!f) return;
+  var key = f.getAttribute("data-fav");
+  var i = favs.indexOf(key);
+  if(i !== -1){ favs.splice(i, 1); }
+  else {
+    if(favs.length >= 4){ toast("찜은 최대 4곳까지 담을 수 있어요"); return; }
+    favs.push(key);
+  }
+  writeJSON("sdm.favs", favs);
+  f.setAttribute("aria-pressed", i === -1 ? "true" : "false");
+  f.textContent = i === -1 ? "★" : "☆";
+  $("#favCount").textContent = favs.length;
+  $("#statFav").textContent = favs.length;
+  renderFavs();
+});
+$("#dirGrid").addEventListener("input", function(e){
+  var m = e.target.closest("[data-memo]"); if(!m) return;
+  storeSet("sdm.memo." + m.getAttribute("data-memo"), m.value);
+});
+
+function renderFavs(){
+  var w = $("#favWrap");
+  if(!favs.length){ w.innerHTML = ""; return; }
+  var cols = favs.map(function(k){ return BMAP[k]; }).filter(Boolean);
+  var heads = cols.map(function(b, i){
+    return '<th style="width:auto"><span class="fname">' + (i+1) + '. ' + esc(b.n) + '</span><br><span style="font-size:10.5px;color:var(--ink-mute)">' + TL[b.t] + '</span> <button class="rm" type="button" data-favrm="' + esc(b.t + ":" + b.id) + '">빼기</button></th>';
+  }).join("");
+  function rowFor(label, fn){
+    return '<tr><th>' + label + '</th>' + cols.map(function(b){ return '<td>' + fn(b) + '</td>'; }).join("") + '</tr>';
+  }
+  var html = '<div class="panel" style="padding:14px 12px;overflow-x:auto">' +
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px"><b style="font-size:14px">찜한 업체 비교 <span style="font-family:\'Bodoni Moda\',serif;color:var(--rose-deep)">' + cols.length + '/4</span></b><span class="tiny">☆를 다시 누르면 빠져요</span></div>' +
+    '<table class="favtable"><thead><tr><th></th>' + heads + '</tr></thead><tbody>' +
+    rowFor("카테고리", function(b){ return esc(TL[b.t]); }) +
+    rowFor("스타일", function(b){ return b.style ? esc(b.style) : '<span style="color:var(--ink-mute)">미분류</span>'; }) +
+    rowFor("BEST", function(b){ return b.best ? "⭐" : "-"; }) +
+    rowFor("최저가", function(b){ return '<span class="p">' + won(minPrice(b)) + '</span>' + (b.o.length > 1 ? '<div style="font-size:10.5px;color:var(--ink-mute)">' + esc(b.o[0][1]) + ' 기준</div>' : ''); }) +
+    rowFor("참가격 공개", function(b){ var d2 = DISC_BY_ID[b.t + ":" + b.id]; return d2 ? esc(d2.base) : '<span style="color:var(--ink-mute)">-</span>'; }) +
+    rowFor("메모", function(b){ var mm = storeGet("sdm.memo." + b.t + ":" + b.id) || ""; return '<span class="memo2">' + (mm ? esc(mm) : '<span style="color:var(--ink-mute)">메모 없음</span>') + '</span>'; }) +
+    '</tbody></table>' +
+    '<div class="fav-sum"><span class="tiny">찜한 곳이 스튜디오·드레스·메이크업·본식사진 한 곳씩이면 계산기로 바로 담을 수 있어요.</span><button class="btn sm primary" type="button" id="btnFavToCalc">찜한 업체 계산기에 담기</button></div>' +
+  '</div>';
+  w.innerHTML = html;
+}
+$("#favWrap").addEventListener("click", function(e){
+  var rm = e.target.closest("[data-favrm]");
+  if(rm){
+    var key = rm.getAttribute("data-favrm");
+    favs = favs.filter(function(k){ return k !== key; });
+    writeJSON("sdm.favs", favs);
+    $("#favCount").textContent = favs.length; $("#statFav").textContent = favs.length;
+    renderFavs(); renderDirGrid();
+    return;
+  }
+  if(e.target.closest("#btnFavToCalc")){
+    var byT = {};
+    favs.forEach(function(k){ var b = BMAP[k]; if(b) byT[b.t] = b; });
+    var need = TYPES.filter(function(t){ return !byT[t]; });
+    if(need.length){ toast("스튜디오·드레스·메이크업·본식사진을 한 곳씩 찜해 주세요 (" + need.map(function(t){return TL[t];}).join(", ") + " 비어 있음)"); return; }
+    TYPES.forEach(function(t){ sel[t] = {id:byT[t].id, oi:0}; writeJSON("sdm.sel." + t, sel[t]); });
+    setView("calc");
+    toast("찜한 4곳을 계산기에 담았어요");
+  }
+});
+
+/* =========================================================
+   CHECKLIST
+   ========================================================= */
+var CHECKS = [
+  {id:"add", title:"① 추가금 함정 — 계약 전 꼭 물어볼 질문", items:[
+    {id:"a1", t:"피팅비(드레스투어)가 견적에 포함인지, 1곳당 얼마인지", s:"다이렉트 견적 불포함 안내: 업체당 5.5만~22만원 · 참가격 기본 피팅비 중간값 5.5만원"},
+    {id:"a2", t:"헬퍼비(촬영·본식)가 별도인지, 회차별 금액이 얼마인지", s:"다이렉트 안내 25만원~ (업체·시간·장소·의상 수별 상이) · 참가격 중간값 촬영 25만원 / 본식 25만원"},
+    {id:"a3", t:"메이크업 얼리스타트·레이트 스타트 추가비", s:"다이렉트 안내 5.5만원~ · 참가격 메이크업 얼리스타트 중간값 13.6만원"},
+    {id:"a4", t:"부케가 포함인지 별도인지", s:"다이렉트 견적 불포함 안내: 부케 14만원~"},
+    {id:"a5", t:"원본·수정본이 기본 포함인지, 추가 구매 시 단가", s:"참가격 중간값: 원본구매비 30만원 / 수정본구매비 17.5만원"},
+    {id:"a6", t:"작가·담당자 지정비 (스튜디오 / 메이크업)", s:"참가격 중간값: 스튜디오 담당자 지정 18.5만원 / 메이크업 담당자 지정 5.5만원"},
+    {id:"a7", t:"드레스 추가·업그레이드·디자인 추가금·퍼스트웨어 기준", s:"참가격 중간값: 드레스 추가 11만원 · 2부 드레스 40만원 · 퍼스트웨어 100만원 · 디자인 추가 104.5만원"},
+    {id:"a8", t:"야간·야외 촬영 추가금, 앨범 페이지·액자 변경비", s:"참가격 중간값: 야간촬영 16만원 · 야외촬영 16만원 · 앨범 1페이지 3.3만원 · 액자변경 25만원"},
+    {id:"a9", t:"헤어변형(외부 출장) 비용과 가능 횟수", s:"참가격 중간값: 헤어변형 35만원"},
+    {id:"a10", t:"혼주 헤어·메이크업 포함 여부와 추가금", s:"참가격 중간값: 여성 혼주 26.4만원 · 남성 혼주 8.2만원"},
+    {id:"a11", t:"서울 외 지역 출장비(촬영·본식)가 있는지", s:"다이렉트 안내: 서울 외 지역 촬영·본식 시 헬퍼 및 본식사진 출장비 추가(업체·지역별 상이)"},
+    {id:"a12", t:"'토탈' 상품 고르면 드레스·메이크업이 자동 포함인지, 중복되지 않는지", s:"다이렉트 견적서 화면에서도 토탈 선택 시 '촬영만' 드레스 옵션이 숨겨져요"},
+    {id:"a13", t:"견적 유효기간, 프로모션·가격정책이 바뀌면 금액이 달라지는지", s:"다이렉트 견적 화면 안내: 업체 프로모션·가격정책 변동에 따라 금액 변동 가능"}
+  ]},
+  {id:"cancel", title:"② 위약금 · 취소 · 일정변경 규정", items:[
+    {id:"b1", t:"촬영일 기준 60~31일 / 30~15일 / 14일~당일 취소 시 위약금 비율 확인", s:"참가격 공개 가격표에 업체별 위약금 규정이 함께 게시돼 있어요(예: 촬영 60~31일 전 22만원, 30일 이내 상품가 30~50% 등 업체별 상이)"},
+    {id:"b2", t:"일정 변경도 취소와 같은 위약금이 붙는지", s:"'취소 및 일정변경 동일' 규정이 많은 편"},
+    {id:"b3", t:"드레스 투어·가봉 취소 위약금(당일·1주 전·2주 전)", s:"공개 가격표 예: 투어 당일 취소 5.5만~22만원, 7~14일 전 5.5만원 등"},
+    {id:"b4", t:"드레스 발주 후 취소 시 위약금", s:"발주 후 취소·변경 조항 확인"},
+    {id:"b5", t:"질병·사고·천재지변 시 증빙 제출로 면제되는지"},
+    {id:"b6", t:"계약금 환불 규정과 환불 가능한 시점"}
+  ]},
+  {id:"tour", title:"③ 투어 · 가봉 · 촬영 전 체크", items:[
+    {id:"c1", t:"드레스투어 없이 '지정예약' 시 할인·피팅비 면제 여부", s:"공개 가격표 기준가 대부분 '드레스투어 없이 지정예약 기준'"},
+    {id:"c2", t:"촬영 의상 벌수·서브드레스·신랑 턱시도 포함 여부", s:"예: 촬영 드레스 3벌 + 본식 1벌, 촬영 의상 4벌 등"},
+    {id:"c3", t:"스튜디오 촬영 타임(오전/오후)과 추가 시간 요금", s:"참가격 중간값: 촬영시간 추가 11만원"},
+    {id:"c4", t:"메이크업 리허설·가봉 포함 여부와 직급(원장/부원장/실장)", s:"참가격 메이크업 기본가 중간값: 원장 82만원 · 부원장 74만원 · 실장 67.2만원"},
+    {id:"c5", t:"본식 사진 원판·합본 장수, 원본 데이터 제공 범위"},
+    {id:"c6", t:"드레스 오염·파손 시 세탁·보상 책임"},
+    {id:"c7", t:"가봉 일정과 변경 가능 기한"}
+  ]},
+  {id:"contract", title:"④ 계약서 · 결제 · 혜택", items:[
+    {id:"d1", t:"계약서에 포함 항목·수량·직급·시간·촬영 회차를 구체적으로 적었는지"},
+    {id:"d2", t:"추가금 항목과 단가를 계약서에 명시했는지"},
+    {id:"d3", t:"결제 일정(계약금·중도금·잔금)과 결제 수단"},
+    {id:"d4", t:"다이렉트 포인트 7종(카페가입·지인소개·박람회·댓글·상담·후기·인스타)은 조건을 다 채워야 받는지", s:"견적 화면 예시: 합계 −30만원 (지인소개 7만·후기 10만 등)"},
+    {id:"d5", t:"다이렉트 할인 −50만원이 어떤 조건에서 적용되는지", s:"견적 화면 확인 결과 모든 조합에서 −50만원 동일 적용"},
+    {id:"d6", t:"위약금·환불 조항 사본을 받았는지"},
+    {id:"d7", t:"담당 플래너·업체 연락처와 변경 시 안내 절차"}
+  ]}
+];
+var CHECK_TOTAL = CHECKS.reduce(function(a,g){ return a + g.items.length; }, 0);
+var openAcc = {};
+
+function renderChecks(){
+  var html = "";
+  CHECKS.forEach(function(g){
+    var done = g.items.filter(function(it){ return checkState[it.id] === 1; }).length;
+    var open = openAcc[g.id] !== false;
+    html += '<section class="acc' + (open ? " open" : "") + '" data-acc="' + g.id + '">' +
+      '<button class="acc-head" type="button" data-acch="' + g.id + '"><h3>' + esc(g.title) + '</h3><span class="cnt">' + done + " / " + g.items.length + '</span></button>' +
+      '<div class="acc-body">' + g.items.map(function(it){
+        var ck = checkState[it.id] === 1;
+        return '<label class="chk' + (ck ? " done" : "") + '" for="cl_' + it.id + '">' +
+          '<input type="checkbox" id="cl_' + it.id + '" data-chk="' + it.id + '"' + (ck ? " checked" : "") + '>' +
+          '<span class="t">' + esc(it.t) + (it.s ? '<small>' + esc(it.s) + '</small>' : '') + '</span></label>';
+      }).join("") + '</div></section>';
+  });
+  $("#checkList").innerHTML = html;
+  updateCheckProgress();
+}
+function updateCheckProgress(){
+  var done = 0;
+  CHECKS.forEach(function(g){ g.items.forEach(function(it){ if(checkState[it.id] === 1) done++; }); });
+  $("#clDone").textContent = done;
+  $("#clTotal").textContent = CHECK_TOTAL;
+  $("#clBar").style.width = (CHECK_TOTAL ? Math.round(done / CHECK_TOTAL * 100) : 0) + "%";
+}
+$("#checkList").addEventListener("change", function(e){
+  var cb = e.target.closest("[data-chk]"); if(!cb) return;
+  var id = cb.getAttribute("data-chk");
+  if(cb.checked) checkState[id] = 1; else delete checkState[id];
+  writeJSON("sdm.checks", checkState);
+  cb.closest(".chk").classList.toggle("done", cb.checked);
+  var acc = cb.closest(".acc");
+  if(acc){
+    var gid = acc.getAttribute("data-acc");
+    var g = CHECKS.filter(function(x){ return x.id === gid; })[0];
+    var done = g.items.filter(function(it){ return checkState[it.id] === 1; }).length;
+    acc.querySelector(".cnt").textContent = done + " / " + g.items.length;
+  }
+  updateCheckProgress();
+});
+$("#checkList").addEventListener("click", function(e){
+  var h = e.target.closest("[data-acch]"); if(!h) return;
+  var id = h.getAttribute("data-acch");
+  var acc = h.closest(".acc");
+  var isOpen = acc.classList.contains("open");
+  acc.classList.toggle("open", !isOpen);
+  openAcc[id] = !isOpen;
+});
+$("#clReset").addEventListener("click", function(){
+  if(!confirm("체크한 내용을 모두 지울까요?")) return;
+  checkState = {}; writeJSON("sdm.checks", checkState); renderChecks();
+  toast("체크리스트를 초기화했어요");
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+initRegionSelect();
+renderCalc();
+setView(currentView);
+$("#favCount").textContent = favs.length;
+$("#statFav").textContent = favs.length;
+</script>
+</body>
+</html>
