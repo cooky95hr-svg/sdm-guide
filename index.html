@@ -652,6 +652,7 @@ function styleClass(style){
   return "";
 }
 function styleBadge(b){
+  if(b.t === "pic") return "";
   if(!b.style) return '<span class="badge none">스타일 미분류</span>';
   return '<span class="badge ' + styleClass(b.style) + '">' + esc(b.style) + "</span>";
 }
@@ -682,6 +683,7 @@ function priceBands(list){
   ];
 }
 function minPrice(b){ var m = Infinity; b.o.forEach(function(o){ if(o[2] < m) m = o[2]; }); return m === Infinity ? 0 : m; }
+function minOpt(b){ var best = b.o[0]; b.o.forEach(function(o){ if(o[2] < best[2]) best = o; }); return best; }
 function maxPrice(b){ var m = 0; b.o.forEach(function(o){ if(o[2] > m) m = o[2]; }); return m; }
 
 /* =========================================================
@@ -1292,7 +1294,7 @@ function renderFavs(){
     rowFor("카테고리", function(b){ return esc(TL[b.t]); }) +
     rowFor("스타일", function(b){ return b.style ? esc(b.style) : '<span style="color:var(--ink-mute)">미분류</span>'; }) +
     rowFor("BEST", function(b){ return b.best ? "⭐" : "-"; }) +
-    rowFor("최저가", function(b){ return '<span class="p">' + won(minPrice(b)) + '</span>' + (b.o.length > 1 ? '<div style="font-size:10.5px;color:var(--ink-mute)">' + esc(b.o[0][1]) + ' 기준</div>' : ''); }) +
+    rowFor("최저가", function(b){ var mo = minOpt(b); return '<span class="p">' + won(mo[2]) + '</span>' + (b.o.length > 1 ? '<div style="font-size:10.5px;color:var(--ink-mute)">' + esc(mo[1]) + ' 기준</div>' : ''); }) +
     rowFor("참가격 공개", function(b){ var d2 = DISC_BY_ID[b.t + ":" + b.id]; return d2 ? esc(d2.base) : '<span style="color:var(--ink-mute)">-</span>'; }) +
     rowFor("메모", function(b){ var mm = storeGet("sdm.memo." + b.t + ":" + b.id) || ""; return '<span class="memo2">' + (mm ? esc(mm) : '<span style="color:var(--ink-mute)">메모 없음</span>') + '</span>'; }) +
     '</tbody></table>' +
